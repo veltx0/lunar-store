@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>LUNAR STORE | Marketplace Digital</title>
+
+<style>
+:root {
+  --bg:#080d19;
+  --panel:#101a2c;
+  --panel2:#14223a;
+  --blue:#168cff;
+  --light:#55b1ff;
+  --text:#f4f7ff;
+  --muted:#91a4c0;
+  --border:#233752;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+
+.topbar {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+  background:#0c1423;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.logo {
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:2px;
+  color:var(--light);
+}
+.logo span {color:white}
+.nav {
+  display:flex;
+  gap:28px;
+  color:#b9c9df;
+  font-size:14px;
+}
+.nav a:hover {color:var(--light)}
+.header-actions {display:flex;gap:12px;align-items:center}
+.cart-button,.primary {
+  background:linear-gradient(135deg,#0874dc,#269fff);
+  border:0;
+  border-radius:8px;
+  padding:12px 17px;
+  color:white;
+  font-weight:bold;
+}
+.cart-button:hover,.primary:hover {filter:brightness(1.15)}
+
+.wrapper {
+  max-width:1450px;
+  width:92%;
+  margin:30px auto;
+}
+.hero {
+  min-height:250px;
+  border:1px solid #24568b;
+  border-radius:16px;
+  padding:42px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 85% 50%,#1268bd88,transparent 30%),
+    linear-gradient(110deg,#101d34,#0b1425 65%,#102b50);
+  position:relative;
+}
+.hero-content {max-width:570px;position:relative;z-index:1}
+.tag {
+  display:inline-block;
+  background:#147bd533;
+  border:1px solid #258bdf;
+  padding:7px 12px;
+  border-radius:20px;
+  color:#8dccff;
+  font-size:11px;
+  margin-bottom:18px;
+}
+.hero h1 {
+  font-size:clamp(30px,4vw,48px);
+  line-height:1.1;
+  margin-bottom:14px;
+}
+.hero h1 span {color:var(--light)}
+.hero p {color:#b5c7df;line-height:1.6;margin-bottom:22px}
+.hero-decoration {
+  position:absolute;
+  right:7%;
+  font-size:130px;
+  opacity:.8;
+  filter:drop-shadow(0 0 35px #168cff);
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:245px 1fr;
+  gap:24px;
+  margin-top:30px;
+}
+.sidebar,.content-box {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.sidebar {padding:20px;height:max-content}
+.sidebar h3 {font-size:16px;margin-bottom:17px}
+.category-list {display:grid;gap:7px}
+.category {
+  text-align:left;
+  padding:12px;
+  border:1px solid transparent;
+  border-radius:7px;
+  color:#b8c9df;
+  background:transparent;
+}
+.category:hover,.category.active {
+  background:#137ed522;
+  border-color:#176db0;
+  color:#6dbaff;
+}
+.sidebar-note {
+  margin-top:22px;
+  padding:13px;
+  background:#0b1526;
+  border-radius:8px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
+.content-box {padding:22px}
+.toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:24px;
+  flex-wrap:wrap;
+}
+.toolbar h2 {font-size:21px}
+.search {
+  background:#0a1425;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px 14px;
+  width:min(270px,100%);
+  outline:none;
+}
+.search:focus {border-color:var(--blue)}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.product {
+  background:#0c1627;
+  border:1px solid #203751;
+  border-radius:10px;
+  overflow:hidden;
+  transition:.2s;
+}
+.product:hover {
+  transform:translateY(-4px);
+  border-color:#278fe8;
+}
+.product-image {
+  height:155px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#142c4b,#0a1424);
+  font-size:57px;
+  position:relative;
+}
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.product-body {padding:15px}
+.product-category {
+  font-size:11px;
+  color:#65b6ff;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.product h3 {font-size:15px;margin-bottom:9px}
+.description {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+  min-height:35px;
+}
+.price {
+  font-size:21px;
+  font-weight:bold;
+  color:#66baff;
+  margin:15px 0;
+}
+.buy {
+  width:100%;
+  background:#117cde;
+  color:white;
+  border:0;
+  padding:11px;
+  border-radius:7px;
+  font-weight:bold;
+}
+.buy:hover {background:#269cff}
+.empty {
+  grid-column:1/-1;
+  padding:35px;
+  text-align:center;
+  color:var(--muted);
+}
+
+.support {
+  margin-top:30px;
+  padding:25px;
+  background:linear-gradient(110deg,#101e34,#102b4b);
+  border:1px solid #24568b;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.support p {color:var(--muted);font-size:13px;margin-top:7px}
+
+footer {
+  margin-top:55px;
+  padding:35px 5%;
+  border-top:1px solid var(--border);
+  background:#0b1220;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+footer .logo {margin-bottom:12px}
+
+.cart-panel {
+  display:none;
+  position:fixed;
+  z-index:10;
+  right:20px;
+  top:85px;
+  width:min(370px,92vw);
+  padding:20px;
+  background:#101a2c;
+  border:1px solid #278fe8;
+  border-radius:12px;
+  box-shadow:0 15px 50px #000a;
+}
+.cart-panel.open {display:block}
+.cart-heading {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+.cart-line {
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.remove {
+  background:none;
+  border:0;
+  color:#ff8181;
+  float:right;
+}
+.total {margin:20px 0;font-size:19px;font-weight:bold}
+.close {
+  background:none;
+  border:0;
+  color:white;
+  font-size:22px;
+}
+
+@media(max-width:900px) {
+  .products {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav {display:none}
+}
+@media(max-width:650px) {
+  .topbar {padding:0 4%;height:65px}
+  .logo {font-size:19px}
+  .wrapper {width:94%}
+  .hero {padding:27px;min-height:220px}
+  .hero-decoration {right:0;font-size:75px;opacity:.3}
+  .layout {grid-template-columns:1fr}
+  .sidebar {padding:14px}
+  .category-list {display:flex;overflow:auto}
+  .category {white-space:nowrap}
+  .content-box {padding:14px}
+  .products {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .product-image {height:110px}
+  .product-body {padding:10px}
+  .product h3 {font-size:13px}
+  .description {font-size:11px}
+  .price {font-size:17px}
+  .support {align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="logo" href="#">LUNAR <span>STORE</span></a>
+  <nav class="nav">
+    <a href="#">Início</a>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#suporte">Suporte</a>
+  </nav>
+  <div class="header-actions">
+    <button class="cart-button" onclick="toggleCart()">
+      🛒 <span id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrapper">
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">✦ MARKETPLACE DIGITAL</span>
+    <h1>O UNIVERSO DIGITAL<br>ESTÁ NA <span>LUNAR.</span></h1>
+    <p>Descubra produtos e serviços digitais em um só lugar.</p>
+    <a class="primary" href="#catalogo">EXPLORAR CATÁLOGO</a>
+  </div>
+  <div class="hero-decoration">🌙</div>
+</section>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <h3>☰ Categorias</h3>
+  <div class="category-list">
+    <button class="category active" onclick="filter('Todos',this)">✦ Todos os produtos</button>
+    <button class="category" onclick="filter('Games',this)">🎮 Games</button>
+    <button class="category" onclick="filter('Discord',this)">💬 Discord</button>
+    <button class="category" onclick="filter('Design',this)">🎨 Design</button>
+    <button class="category" onclick="filter('Serviços',this)">⚡ Serviços</button>
+    <button class="category" onclick="filter('Packs',this)">📦 Packs digitais</button>
+  </div>
+  <div class="sidebar-note">
+    <strong>🌙 LUNAR STORE</strong><br>
+    Produtos digitais e serviços com atendimento dedicado.
+  </div>
+</aside>
+
+<section class="content-box" id="catalogo">
+  <div class="toolbar">
+    <h2>Explorar produtos</h2>
+    <input class="search" id="search" placeholder="🔎 Buscar produto..." oninput="render()">
+  </div>
+  <div class="products" id="products"></div>
+</section>
+
+</div>
+
+<section class="support" id="suporte">
+  <div>
+    <h2>Precisa de ajuda?</h2>
+    <p>Entre em contato com nossa equipe de atendimento.</p>
+  </div>
+  <a class="primary" href="https://discord.com/" target="_blank" rel="noopener">
+    ACESSAR DISCORD
+  </a>
+</section>
+
+</main>
+
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-heading">
+    <h2>🛒 Meu carrinho</h2>
+    <button class="close" onclick="toggleCart()">×</button>
+  </div>
+  <div id="cartItems">Seu carrinho está vazio.</div>
+  <div class="total">Total: <span id="cartTotal">R$ 0,00</span></div>
+  <button class="primary" style="width:100%" onclick="checkout()">
+    CONTINUAR PEDIDO
+  </button>
+</div>
+
+<footer>
+  <div class="logo">LUNAR STORE</div>
+  <p>Seu universo de produtos digitais.</p>
+  <p style="margin-top:15px">© 2026 LUNAR STORE. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+const products = [
+  {
+    name:"Pack de Design",
+    category:"Design",
+    description:"Materiais gráficos e recursos criativos.",
+    price:19.90,
+    icon:"🎨"
+  },
+  {
+    name:"Pack de Templates",
+    category:"Packs",
+    description:"Templates para projetos digitais.",
+    price:14.90,
+    icon:"📦"
+  },
+  {
+    name:"Serviço de Discord",
+    category:"Discord",
+    description:"Configuração e personalização de servidores.",
+    price:25.00,
+    icon:"💬"
+  },
+  {
+    name:"Edição de Vídeo",
+    category:"Serviços",
+    description:"Edição de conteúdo para redes sociais.",
+    price:30.00,
+    icon:"🎬"
+  },
+  {
+    name:"Arte para Redes",
+    category:"Design",
+    description:"Criação de identidade visual personalizada.",
+    price:20.00,
+    icon:"🖌️"
+  },
+  {
+    name:"Pack Gamer",
+    category:"Games",
+    description:"Recursos digitais autorizados para gamers.",
+    price:15.00,
+    icon:"🎮"
+  }
+];
+
+let selectedCategory = "Todos";
+let cart = [];
+
+function currency(value) {
+  return value.toLocaleString("pt-BR", {
+    style:"currency",
+    currency:"BRL"
+  });
+}
+
+function render() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const container = document.getElementById("products");
+
+  const filtered = products
+    .map((product,index) => ({...product,index}))
+    .filter(product =>
+      (selectedCategory === "Todos" || product.category === selectedCategory) &&
+      product.name.toLowerCase().includes(search)
+    );
+
+  container.innerHTML = "";
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="empty">Nenhum produto encontrado.</div>';
+    return;
+  }
+
+  filtered.forEach(product => {
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const image = document.createElement("div");
+    image.className = "product-image";
+    image.textContent = product.icon;
+
+    const body = document.createElement("div");
+    body.className = "product-body";
+
+    const category = document.createElement("div");
+    category.className = "product-category";
+    category.textContent = product.category;
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const description = document.createElement("p");
+    description.className = "description";
+    description.textContent = product.description;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = currency(product.price);
+
+    const button = document.createElement("button");
+    button.className = "buy";
+    button.textContent = "ADICIONAR AO CARRINHO";
+    button.onclick = () => addCart(product.index);
+
+    body.append(category,name,description,price,button);
+    card.append(image,body);
+    container.append(card);
+  });
+}
+
+function filter(category,button) {
+  selectedCategory = category;
+  document.querySelectorAll(".category").forEach(item =>
+    item.classList.remove("active")
+  );
+  button.classList.add("active");
+  render();
+}
+
+function addCart(index) {
+  cart.push(products[index]);
+  updateCart();
+  document.getElementById("cartPanel").classList.add("open");
+}
+
+function removeCart(index) {
+  cart.splice(index,1);
+  updateCart();
+}
+
+function updateCart() {
+  document.getElementById("cartCount").textContent = cart.length;
+
+  const items = document.getElementById("cartItems");
+  items.innerHTML = "";
+
+  if (!cart.length) {
+    items.textContent = "Seu carrinho está vazio.";
+  }
+
+  cart.forEach((item,index) => {
+    const line = document.createElement("div");
+    line.className = "cart-line";
+    line.textContent = item.name + " — " + currency(item.price);
+
+    const remove = document.createElement("button");
+    remove.className = "remove";
+    remove.textContent = "Remover";
+    remove.onclick = () => removeCart(index);
+
+    line.append(remove);
+    items.append(line);
+  });
+
+  const total = cart.reduce((sum,item) => sum + item.price,0);
+  document.getElementById("cartTotal").textContent = currency(total);
+}
+
+function toggleCart() {
+  document.getElementById("cartPanel").classList.toggle("open");
+}
+
+function checkout() {
+  if (!cart.length) {
+    alert("Adicione um produto primeiro.");
+    return;
+  }
+
+  alert("Seu pedido está pronto. O checkout seguro será integrado na próxima etapa.");
+}
+
+render();
+</script>
+
+</body>
+</html>
