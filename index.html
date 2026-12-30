@@ -115,28 +115,130 @@ const LOJA={
  avaliacoes:[],
  produtos:[]
 };
-const P=(id,cat,nome,preco,de,desc,ok=true)=>({id,cat,nome,preco,precoAntigo:de,desc,disponivel:ok});
+
+/* Estoque: -1 significa infinito.
+   tipo:"lista" identifica produtos do tipo lista. */
+const P=(id,cat,nome,preco,de,desc,ok=true,estoque=-1,tipo="produto")=>({
+ id,cat,nome,preco,precoAntigo:de,desc,disponivel:ok,estoque,tipo
+});
+
 LOJA.produtos=[
- P("skb","STEAM","STEAM KEY BLACK ALEATÓRIA",7.90,9.99,"Key surpresa da Steam."),
- P("skr","STEAM","STEAM KEY RUBY ALEATÓRIA",4.90,7.90,"Key surpresa da Steam.",false),
- P("ska","STEAM","STEAM KEY ALEATÓRIA",1.50,1.99,"Key surpresa da Steam."),
- P("dec","DISCORD","DECORAÇÃO DISCORD (FAKE)",4.99,5.99,"Decoração digital fake para o perfil."),
- P("pia","OFERTAS R$ 4,99","PACK DE IA'S",4.99,0,"Lista de links de 25 ferramentas de IA. Não inclui assinaturas premium."),
- P("pds","OFERTAS R$ 4,99","PACK DE DESIGNER",4.99,5.99,"Pack digital de recursos criativos."),
- P("ppr","OFERTAS R$ 4,99","PACK DE PROMPTS PARA IA",4.99,5.99,"200 prompts personalizáveis em PDF.")
+ /* PRODUTOS JÁ EXISTENTES */
+ P("skb","STEAM","STEAM KEY BLACK ALEATÓRIA",7.90,9.99,"Key surpresa da Steam.",true,-1),
+ P("skr","STEAM","STEAM KEY RUBY ALEATÓRIA",4.90,7.90,"Key surpresa da Steam.",false,0),
+ P("ska","STEAM","STEAM KEY ALEATÓRIA",1.50,1.99,"Key surpresa da Steam.",true,-1),
+ P("dec","DISCORD","DECORAÇÃO DISCORD (FAKE)",4.99,5.99,"Decoração digital fake para o perfil.",true,-1),
+ P("pia","OFERTAS R$ 4,99","PACK DE IA'S",4.99,0,"Lista de links de 25 ferramentas de IA. Não inclui assinaturas premium.",true,-1),
+ P("pds","OFERTAS R$ 4,99","PACK DE DESIGNER",4.99,5.99,"Pack digital de recursos criativos.",true,-1),
+ P("ppr","OFERTAS R$ 4,99","PACK DE PROMPTS PARA IA",4.99,5.99,"200 prompts personalizáveis em PDF.",true,-1),
+
+ /* STREAMINGS — R$ 0,99 / 1.000 EM ESTOQUE */
+ P("netflix","STREAMINGS","NETFLIX",0.99,0,"",true,1000),
+ P("prime-video","STREAMINGS","PRIME VIDEO",0.99,0,"",true,1000),
+ P("disney","STREAMINGS","DISNEY",0.99,0,"",true,1000),
+ P("hbo-max","STREAMINGS","HBO MAX",0.99,0,"",true,1000),
+ P("paramount","STREAMINGS","PARAMOUNT",0.99,0,"",true,1000),
+ P("spotify","STREAMINGS","SPOTIFY",0.99,0,"",true,1000),
+ P("youtube-premium","STREAMINGS","YOUTUBE PREMIUM",0.99,0,"",true,1000),
+ P("canva-pro","STREAMINGS","CANVA PRO",0.99,0,"",true,1000),
+ P("capcut-pro","STREAMINGS","CAPCUT PRO",0.99,0,"",true,1000),
+ P("rockstar","STREAMINGS","CONTA ROCKSTAR",0.99,0,"",true,1000),
+
+ /* DISCORD — PREÇO E ESTOQUE A CONFIGURAR */
+ P("ativacao-discord","DISCORD","ATIVAÇÃO",0,0,"",false,0),
+ P("link-nitro","DISCORD","LINK NITRO",0,0,"",false,0),
+ P("impulsos-discord","DISCORD","IMPULSOS",0,0,"",false,0),
+ P("nitradas","DISCORD","NITRADAS",0,0,"",false,0),
+ P("contas-discord-novas","DISCORD","CONTAS DISCORD NOVAS",0,0,"",false,0),
+ P("clonador-servidor","DISCORD","CLONADOR DE SERVIDOR",0,0,"",false,0),
+ P("contas-virgens","DISCORD","CONTAS VIRGENS",0,0,"",false,0),
+ P("painel-membros","DISCORD","PAINEL DE MEMBROS",0,0,"",false,0),
+ P("membros-reais","DISCORD","MEMBROS REAIS",0,0,"",false,0),
+ P("membros-online","DISCORD","MEMBROS ONLINE",0,0,"",false,0),
+ P("membros-offline","DISCORD","MEMBROS OFFLINE",0,0,"",false,0),
+
+ /* PACKS */
+ P("packs-loja","PACKS","PACKS DE LOJA",5.55,0,"",true,-1),
+ P("packs-proxies","PACKS","PACK DE PROXIES",2.00,0,"",true,-1),
+ P("pack-designer","PACKS","PACK DESIGNER",5.55,0,"",true,-1),
+ P("pack-edicao-videos","PACKS","PACK EDIÇÃO DE VÍDEOS PREMIUM",5.55,0,"",true,-1),
+
+ /* REDES SOCIAIS — TIPO LISTA */
+ P("seguidores-instagram","REDES SOCIAIS","SEGUIDORES INSTAGRAM",0,0,"",false,0,"lista"),
+ P("seguidores-tiktok","REDES SOCIAIS","SEGUIDORES TIKTOK",0,0,"",false,0,"lista"),
+
+ /* ROBLOX — PREÇO E ESTOQUE A CONFIGURAR */
+ P("blox-fruits","ROBLOX","BLOX FRUITS",0,0,"",false,0),
+ P("scripts-roblox","ROBLOX","SCRIPTS",0,0,"",false,0),
+ P("robux","ROBLOX","ROBUX",0,0,"",false,0),
+ P("conta-blox-fruits","ROBLOX","CONTA BLOX FRUITS",0,0,"",false,0),
+ P("contas-blox-level-alto","ROBLOX","CONTAS BLOX FRUITS LEVEL ALTO",0,0,"",false,0),
+ P("contas-god-human","ROBLOX","CONTAS COM GOD HUMAN LEVEL ALTO",0,0,"",false,0),
+
+ /* MINECRAFT */
+ P("minecraft-beta","MINECRAFT","EDIÇÃO BETA",10.00,0,"",true,-1),
+ P("autoclicker-minecraft","MINECRAFT","AUTOCLICKER MINECRAFT",1.20,0,"",true,10),
+ P("hack-minecraft","MINECRAFT","HACK MINECRAFT",0,0,"",false,0),
+
+ /* FREE FIRE */
+ P("assistencia-mira","FREE FIRE","FREE FIRE ASSISTÊNCIA DE MIRA",0.50,0,"",true,-1),
+ P("sense-famoso","FREE FIRE","SENSE DE FAMOSO FREE FIRE",0,0,"",false,0),
+ P("hack-holograma","FREE FIRE","FREE FIRE HACK NOVO HOLOGRAMA",0,0,"",false,0),
+
+ /* LOJAS E ORGS PRONTAS */
+ P("orgs-prontas","LOJAS E ORGS PRONTAS","ORGS PRONTAS",5.00,0,"",true,-1),
+ P("lojas-prontas","LOJAS E ORGS PRONTAS","LOJAS PRONTAS",1.99,0,"",true,-1),
+
+ /* GERADORES — PREÇO E ESTOQUE A CONFIGURAR */
+ P("geradores-nitros","GERADORES","GERADORES DE NITROS",0,0,"",false,0),
+ P("gerador-contas-roblox","GERADORES","GERADOR DE CONTAS ROBLOX",0,0,"",false,0),
+ P("gerador-cpf","GERADORES","GERADOR DE CPF",0,0,"",false,0),
+ P("gerador-stan-case","GERADORES","GERADOR DE STAN CASE",0,0,"",false,0),
+
+ /* BANCOS FAKES */
+ P("nubank","BANCOS FAKES","NUBANK",0.99,0,"",true,-1),
+ P("mercado-pago","BANCOS FAKES","MERCADO PAGO",0.99,0,"",true,-1),
+ P("picpay","BANCOS FAKES","PICPAY",0.99,0,"",true,-1),
+ P("inter","BANCOS FAKES","INTER",0.99,0,"",true,-1),
+
+ /* BOOTS PARA DISCORD */
+ P("boot-tickets","BOOTS PARA DISCORD","BOOT DE TICKETS",6.00,0,"",true,-1),
+ P("boot-vendas","BOOTS PARA DISCORD","BOOT DE VENDAS",7.00,0,"",true,-1)
 ];
-const CATS=["STREAMINGS","STEAM","MÉTODOS","PAINELS","FORNECEDORES","DISCORD","TUDO POR R$ 1,00","OFERTAS R$ 4,99"];
+
+const CATS=[
+ "STREAMINGS",
+ "STEAM",
+ "MÉTODOS",
+ "PAINELS",
+ "FORNECEDORES",
+ "DISCORD",
+ "PACKS",
+ "REDES SOCIAIS",
+ "ROBLOX",
+ "MINECRAFT",
+ "FREE FIRE",
+ "LOJAS E ORGS PRONTAS",
+ "GERADORES",
+ "BANCOS FAKES",
+ "BOOTS PARA DISCORD",
+ "TUDO POR R$ 1,00",
+ "OFERTAS R$ 4,99"
+];
+
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let cart=get("t7cart",[]),user=get("t7user",{nome:"",discord:""}),cat="";
+
 function toast(m){const t=$("#toast");(($("#dlg").open)?$("#dlg"):document.body).append(t);t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",2500)}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Copiado")}catch(e){toast("Selecione o texto e copie manualmente")}}
 function open(h){$("#dc").innerHTML=h;if(!$("#dlg").open)$("#dlg").showModal()}
 const opts=p=>p.opcoes?.length?p.opcoes:[p];
 const price=o=>`${o.precoAntigo>o.preco?`<s>${brl(o.precoAntigo)}</s> <span class="tag">-${Math.round(100-o.preco/o.precoAntigo*100)}%</span> `:""}<span class="price">${brl(o.preco)}</span>`;
+
 function render(){
  const q=$("#q2").value.trim().toLowerCase();
  $("#cats").innerHTML=`<a href="#loja" data-c="" class="${cat?"":"on"}">Ver todas</a>`+CATS.map(c=>`<a href="#loja" data-c="${c}" class="${cat==c?"on":""}">${c}</a>`).join("");
@@ -146,22 +248,29 @@ function render(){
   return`<div class="group"><h3>${c}</h3>${l.length?`<div class="grid">${l.map(p=>{const on=opts(p).filter(o=>o.disponivel!==false),min=(on.length?on:opts(p)).reduce((a,b)=>b.preco<a.preco?b:a);
    return`<article class="card">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">`:`<div class="art">${on.length?"":'<span class="out">ESGOTADO</span>'}<strong>${esc(p.nome)}</strong><small>TROPA DO 7</small></div>`}<div class="body"><b>${esc(p.nome)}</b><div class="pr"><div>${price(min)}${p.opcoes?.length?"+":""}<small>À vista no Pix</small></div><i class="pixi"></i></div><button class="b" data-a="${p.opcoes?.length?"pick":"view"}" data-id="${esc(p.id)}" ${on.length?"":"disabled"}>${on.length?(p.opcoes?.length?"Escolher opção":"Ver produto"):"Esgotado"}</button></div></article>`}).join("")}</div>`:`<p class="empty">Produtos em breve.</p>`}</div>`}).join("")||`<p class="empty">Nada encontrado. Tente outro nome.</p>`;
 }
+
 const find=(id,i)=>{const p=LOJA.produtos.find(p=>p.id==id),o=p&&opts(p)[i];return o&&o.disponivel!==false?{p,o,nome:p.nome+(p.opcoes?.length?" – "+o.nome:"")}:null};
 function save(){cart=cart.filter(c=>find(c.id,c.i));put("t7cart",cart);$$(".n").forEach(e=>e.textContent=cart.reduce((s,c)=>s+c.q,0))}
 function add(id,i){const c=cart.find(c=>c.id==id&&c.i==i);c?c.q++:cart.push({id,i,q:1});save();toast("Adicionado ao carrinho")}
 let applied=false;
+
 function total(){const s=cart.reduce((t,c)=>t+Math.round(find(c.id,c.i).o.preco*100)*c.q,0),d=applied?Math.round(s*LOJA.cupom.desconto/100):0;return{d:d/100,t:(s-d)/100}}
+
 function showCart(){
  if(!cart.length)return open(`<h2>Carrinho</h2><p>Seu carrinho está vazio.</p><button class="b" data-a="shop">Ver produtos</button>`);
  const v=total();
  open(`<h2>Carrinho</h2>${cart.map((c,k)=>`<div class="row"><div>${esc(find(c.id,c.i).nome)}<br>${brl(find(c.id,c.i).o.preco)}</div><div style="white-space:nowrap"><button class="b o" data-a="qty" data-k="${k}" data-d="-1" aria-label="Diminuir">−</button> ${c.q} <button class="b o" data-a="qty" data-k="${k}" data-d="1" aria-label="Aumentar">+</button> <button class="b" data-a="del" data-k="${k}">Remover</button></div></div>`).join("")}
  ${LOJA.cupom.codigo?`<div class="row"><input id="cp" placeholder="Cupom" aria-label="Cupom"><button class="b o" data-a="apply">Aplicar</button></div>`:""}${v.d?`<p>Desconto: ${brl(v.d)}</p>`:""}<p class="price">Total: ${brl(v.t)}</p><button class="b" data-a="checkout">Finalizar pedido</button>`);
 }
+
 function checkout(){
  open(`<h2>Finalizar pedido</h2><p class="price">${brl(total().t)}</p><form id="of"><input name="nome" required placeholder="Seu nome" aria-label="Seu nome" value="${esc(user.nome)}"><input name="discord" required placeholder="Seu usuário do Discord" aria-label="Usuário do Discord" value="${esc(user.discord)}"><label><input type="radio" name="pay" id="pixr" required style="width:auto"> Pix</label><div id="pixbox" class="stack" hidden>${LOJA.pix?`<b style="word-break:break-all;user-select:all">${esc(LOJA.pix)}</b>${LOJA.recebedor?`<span>Recebedor: ${esc(LOJA.recebedor)}</span>`:""}<button type="button" class="b o" data-a="pix">Copiar chave Pix</button><ol><li>Copie a chave e abra o app do seu banco.</li><li>Pague o valor exato e confira o recebedor.</li><li>Gere o pedido e envie no Discord com o comprovante.</li></ol>`:`<p class="empty">Chave Pix ainda não cadastrada. Fale com o suporte antes de pagar.</p>`}</div><button class="b" ${LOJA.pix?"":"disabled"}>Gerar pedido</button></form>`);
 }
+
 function login(){open(`<h2>Entrar</h2><p>Salve seus dados neste aparelho para comprar mais rápido.</p><form id="lf"><input name="nome" required placeholder="Seu nome" aria-label="Seu nome" value="${esc(user.nome)}"><input name="discord" required placeholder="Usuário do Discord" aria-label="Usuário do Discord" value="${esc(user.discord)}"><button class="b">Salvar</button></form>`)}
+
 function reviews(){const l=[...get("t7revs",[]),...LOJA.avaliacoes];const m=l.length?(l.reduce((s,r)=>s+r.nota,0)/l.length).toFixed(1).replace(".",","):"";$("#media").innerHTML=m?`<span class="avg">${m}/5</span><br><small>${l.length} ${l.length>1?"avaliações":"avaliação"}</small>`:"";$("#nota").textContent=m?`★ ${m}/5`:"★ Avaliações";$("#revs").innerHTML=l.map(r=>`<article class="card"><span style="color:var(--gold)">${"★".repeat(r.nota)}${"☆".repeat(5-r.nota)}</span><p>${esc(r.texto)}</p><small>${esc(r.nome)}, ${esc(r.data)}</small></article>`).join("")||`<p class="empty">Ainda não há avaliações. Seja o primeiro a avaliar.</p>`}
+
 document.addEventListener("click",e=>{
  const c=e.target.closest("[data-c]");if(c){cat=c.dataset.c;render();return}
  const b=e.target.closest("[data-a]");if(!b)return;const{a,id,k,d,i}=b.dataset;
@@ -184,7 +293,9 @@ document.addEventListener("click",e=>{
  if(a=="login")login();
  if(a=="terms")open(`<h2>Termos da loja</h2><p>Confira o produto, a opção e o valor antes de pagar.</p><p>Prazos de entrega, garantia e reembolso devem ser confirmados no <a href="${LOJA.discord}" target="_blank" rel="noopener">Discord</a> antes da compra.</p><p>Os dados de identificação e o carrinho ficam salvos apenas no seu navegador.</p>`);
 });
+
 document.addEventListener("change",e=>{if(e.target.id=="pixr")$("#pixbox").hidden=false});
+
 document.addEventListener("submit",e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
  if(e.target.id=="lf"){user=f;put("t7user",user);$("#dlg").close();toast("Dados salvos")}
  if(e.target.id=="of"){user={nome:f.nome,discord:f.discord};put("t7user",user);
@@ -192,10 +303,13 @@ document.addEventListener("submit",e=>{e.preventDefault();const f=Object.fromEnt
   open(`<h2>Pedido gerado</h2><p>Copie o resumo e envie no Discord com o comprovante. O pedido só é confirmado pela equipe.</p><textarea id="ot" rows="8" readonly aria-label="Resumo do pedido">${esc(t)}</textarea><button class="b o" data-a="order">Copiar pedido</button><a class="b" href="${LOJA.discord}" target="_blank" rel="noopener">Abrir Discord</a>`)}
  if(e.target.id=="rf"){const r={...f,nota:+f.nota,data:new Date().toLocaleDateString("pt-BR")};put("t7revs",[r,...get("t7revs",[])]);reviews();e.target.reset();copy(`Avaliação ${r.nota}/5 de ${r.nome} (${r.data}): ${r.texto}`)}
 });
+
 $("#q2").oninput=render;
 $$(".dc").forEach(a=>{a.href=LOJA.discord;a.target="_blank";a.rel="noopener"});
 if(LOJA.banner)$("#banner").style.backgroundImage=`linear-gradient(90deg,#000c 35%,#0003),url("${LOJA.banner}")`;
+
 $("#coupon").innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4z"/></svg><div>Cupom de Ano-Novo<b>${esc(LOJA.cupom.codigo||"Em breve")}</b></div><button class="b o" data-a="coupon" ${LOJA.cupom.codigo?"":"disabled"}>Copiar</button>`;
+
 let before=Date.now()<Date.parse("2027-01-01T00:00:00-03:00");
 function tick(){const s=Math.floor((Date.parse("2027-01-01T00:00:00-03:00")-Date.now())/1000);
  if(s>0)$("#cd").textContent=`${s/86400|0}d ${s%86400/3600|0}h ${s%3600/60|0}m`;
