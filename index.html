@@ -13,7 +13,7 @@
 <main id="inicio"><section class="hero reveal"><div class="hero-content"><span class="tag">🏴 TROPA DO 7 · CATÁLOGO OFICIAL</span><h1>A tropa tem <span>o que você procura.</span></h1><p>Streaming, games e produtos digitais. Consulte a disponibilidade e as condições com a equipe.</p><button class="primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">VER O CATÁLOGO ↘</button></div></section>
 <div class="coupon reveal"><div><small>🏴 TROPA DO 7</small><strong>PROCEDÊNCIA • RESPEITO • VISÃO</strong></div><a class="copy" href="https://discord.gg/NSSfXpABr" target="_blank" rel="noopener noreferrer">CHAMAR NO DISCORD</a></div>
 <div class="trust reveal"><div><span>✦</span> Loja digital</div><div><span>◇</span> Entrega digital</div><div><span>♧</span> Suporte</div></div>
-<section class="section reveal" id="catalogo"><div class="head"><h2>CATÁLOGO DA TROPA</h2><input class="search" id="busca" type="search" placeholder="⌕ Buscar" oninput="renderCatalog()"></div><div class="rail"><button class="chip active" onclick="jump('todos',this)">🏴 TODOS</button><button class="chip" onclick="jump('streaming',this)">📺 SÓ AS BRABAS</button><button class="chip" onclick="jump('premium',this)">💎 ACESSO VIP</button><button class="chip" onclick="jump('freefire',this)">🔥 PATRÃO DO FF</button><button class="chip" onclick="jump('roblox',this)">🎮 IMPÉRIO ROBLOX</button><button class="chip" onclick="jump('discordcat',this)">💬 CENTRAL DA TROPA</button><button class="chip" onclick="jump('social',this)">📱 FAMA NA PISTA</button><button class="chip" onclick="jump('digital',this)">💻 MERCADORIA DIGITAL</button></div></section><div id="catalog-sections"></div>
+<section class="section reveal" id="catalogo"><div class="head"><h2>CATÁLOGO DA TROPA</h2><input class="search" id="busca" type="search" placeholder="⌕ Buscar" oninput="renderCatalog()"></div><div class="rail"><button class="chip active" onclick="jump('todos',this)">🏴 TODOS</button><button class="chip" onclick="jump('streaming',this)">📺 SÓ AS BRABAS</button><button class="chip" onclick="jump('premium',this)">💎 ACESSO VIP</button><button class="chip" onclick="jump('freefire',this)">🔥 PATRÃO DO FF</button><button class="chip" onclick="jump('roblox',this)">🎮 IMPÉRIO ROBLOX</button><button class="chip" onclick="jump('discordcat',this)">💬 CENTRAL DA TROPA</button><button class="chip" onclick="jump('social',this)">📱 FAMA NA PISTA</button><button class="chip" onclick="jump('digital',this)">💻 MERCADORIA DIGITAL</button><button class="chip" onclick="jump('orgs',this)">🏪 ORGS E LOJAS</button></div></section><div id="catalog-sections"></div>
 <section class="reviews reveal"><div class="review-head"><div><h2>Avaliações da loja</h2><p>Opiniões dos clientes sobre nossos produtos</p></div><div class="rating"><b>—/5</b><div class="stars">★★★★★</div><p>Em breve</p></div></div><div class="review-card"><div class="stars">★★★★★</div><strong>Seja o primeiro a avaliar!</strong><p>As avaliações aparecerão aqui quando a loja começar a receber comentários.</p></div></section>
 <section class="steps reveal"><div class="step"><i>⌕</i><div><strong>Escolha seu produto</strong><p>Explore o catálogo</p></div></div><div class="step"><i>☷</i><div><strong>Confira os detalhes</strong><p>Veja condições e opções</p></div></div><div class="step"><i>🛒</i><div><strong>Finalize seu pedido</strong><p>Acompanhe as informações do pedido</p></div></div></section>
 <section class="help reveal" id="suporte"><h3>Precisa de ajuda para escolher?</h3><p>Tire suas dúvidas sobre os produtos e a entrega com nossa equipe.</p><a class="discord" href="https://discord.gg/NSSfXpABr" target="_blank" rel="noopener noreferrer">♧ Falar no Discord ↗</a></section>
@@ -24,53 +24,76 @@
 <script>
 // Catálogo de consulta: produtos sujeitos à disponibilidade e a canais de fornecimento autorizados.
 const products=[
-{id:'netflix',price:0,stock:0,category:'streaming',name:'Netflix',icon:'🎬',description:'Consulte planos e opções disponíveis por canais autorizados.'},
-{id:'prime',price:0,stock:0,category:'streaming',name:'Prime Video',icon:'📺',description:'Consulte condições e disponibilidade.'},
-{id:'disney',price:0,stock:0,category:'streaming',name:'Disney+',icon:'✨',description:'Consulte condições e disponibilidade.'},
-{id:'max',price:0,stock:0,category:'streaming',name:'Max',icon:'🎞️',description:'Consulte condições e disponibilidade.'},
-{id:'crunchyroll',price:0,stock:0,category:'streaming',name:'Crunchyroll',icon:'🍥',description:'Entre em contato para consultar opções autorizadas.'},
-{id:'paramount',price:0,stock:0,category:'streaming',name:'Paramount+',icon:'⭐',description:'Consulte condições e disponibilidade.'},
-{id:'appletv',price:0,stock:0,category:'streaming',name:'Apple TV+',icon:'🍎',description:'Consulte condições e disponibilidade.'},
-{id:'globoplay',price:0,stock:0,category:'streaming',name:'Globoplay',icon:'📡',description:'Consulte condições e disponibilidade.'},
-{id:'telecine',price:0,stock:0,category:'streaming',name:'Telecine',icon:'🍿',description:'Consulte condições e disponibilidade.'},
-{id:'mubi',price:0,stock:0,category:'streaming',name:'MUBI',icon:'🎥',description:'Consulte condições e disponibilidade.'},
-{id:'youtube',price:0,stock:0,category:'streaming',name:'YouTube Premium',icon:'▶️',description:'Consulte condições e disponibilidade.'},
-{id:'spotify',price:0,stock:0,category:'streaming',name:'Spotify Premium',icon:'🎧',description:'Consulte condições e disponibilidade.'},
-{id:'canva',price:0,stock:0,category:'premium',name:'Canva Pro',icon:'🎨',description:'Ferramenta premium; somente opções oficiais e autorizadas.'},
-{id:'chatgpt',price:0,stock:0,category:'premium',name:'ChatGPT Pro',icon:'🤖',description:'Planos e acesso somente pelos canais oficiais da plataforma.'},
-{id:'capcut',price:0,stock:0,category:'premium',name:'CapCut Pro',icon:'✂️',description:'Consulte opções oficiais e autorizadas.'},
-{id:'nitro',price:0,stock:0,category:'premium',name:'Discord Nitro',icon:'💬',description:'Consulte opções oficiais e autorizadas.'},
-{id:'duolingo',price:0,stock:0,category:'premium',name:'Duolingo Super',icon:'🦉',description:'Consulte condições e disponibilidade.'},
-{id:'microsoft',price:0,stock:0,category:'premium',name:'Microsoft 365',icon:'🧩',description:'Licenças legítimas e autorizadas.'},
-{id:'googleone',price:0,stock:0,category:'premium',name:'Google One',icon:'☁️',description:'Consulte condições e disponibilidade.'},
-{id:'adobe',price:0,stock:0,category:'premium',name:'Adobe Creative Cloud',icon:'🖌️',description:'Licenças legítimas e autorizadas.'},
-{id:'diamantes',price:0,stock:0,category:'freefire',name:'Diamantes Free Fire',icon:'💎',description:'Recargas por meios oficiais ou distribuidores autorizados.'},
-{id:'ffservicos',price:0,stock:0,category:'freefire',name:'Serviços para Free Fire',icon:'🔥',description:'Consulte serviços permitidos pelas regras do jogo.'},
-{id:'robux',price:0,stock:0,category:'roblox',name:'Robux',icon:'🪙',description:'Aquisição somente por meios oficiais e autorizados.'},
-{id:'bloxfruits',price:0,stock:0,category:'roblox',name:'Itens de Blox Fruits',icon:'🍎',description:'Itens negociáveis dentro das regras da experiência.'},
-{id:'perms',price:0,stock:0,category:'roblox',name:'Frutas permanentes',icon:'🌟',description:'Consulte apenas opções de negociação permitidas no jogo.'},
-{id:'gamepasses',price:0,stock:0,category:'roblox',name:'Gamepasses',icon:'🎟️',description:'Consulte opções disponíveis por meios autorizados.'},
-{id:'bots',price:0,stock:0,category:'discordcat',name:'Bots para Discord',icon:'🤖',description:'Bots próprios ou licenciados para seu servidor.'},
-{id:'server',price:0,stock:0,category:'discordcat',name:'Servidor pronto',icon:'🏠',description:'Modelos e configuração personalizada de servidor.'},
-{id:'tickets',price:0,stock:0,category:'discordcat',name:'Sistema de tickets',icon:'🎫',description:'Organização de atendimento para comunidades.'},
-{id:'emojis',price:0,stock:0,category:'discordcat',name:'Packs de emojis',icon:'😎',description:'Packs próprios ou licenciados.'},
-{id:'socialart',price:0,stock:0,category:'social',name:'Artes para perfil',icon:'🖼️',description:'Personalização visual para redes sociais.'},
-{id:'socialtemplates',price:0,stock:0,category:'social',name:'Templates para redes',icon:'📱',description:'Modelos editáveis para publicações.'},
-{id:'digitalpacks',price:0,stock:0,category:'digital',name:'Packs para lojas',icon:'📦',description:'Materiais digitais próprios ou licenciados.'},
-{id:'proxies',price:0,stock:0,category:'digital',name:'Proxies legítimos',icon:'🌐',description:'Soluções de rede de fornecedores confiáveis e uso permitido.'},
-{id:'licenses',price:0,stock:0,category:'digital',name:'Licenças de softwares',icon:'🔑',description:'Licenças originais com autorização de distribuição.'},
-{id:'templates',price:0,stock:0,category:'digital',name:'Templates premium',icon:'💻',description:'Arquivos digitais próprios ou licenciados.'},
+{id:'netflix',price:0,stock:0,category:'streaming',name:'Netflix',icon:'',description:'Consulte planos e opções disponíveis por canais autorizados.'},
+{id:'prime',price:0,stock:0,category:'streaming',name:'Prime Video',icon:'',description:'Consulte condições e disponibilidade.'},
+{id:'disney',price:0,stock:0,category:'streaming',name:'Disney+',icon:'',description:'Consulte condições e disponibilidade.'},
+{id:'max',price:0,stock:0,category:'streaming',name:'HBO Max',icon:'',description:'Consulte condições e disponibilidade.'},
+{id:'crunchyroll',price:0,stock:0,category:'streaming',name:'Crunchyroll',icon:'',description:'Entre em contato para consultar opções autorizadas.'},
+{id:'paramount',price:0,stock:0,category:'streaming',name:'Paramount+',icon:'',description:'Consulte condições e disponibilidade.'},
+{id:'appletv',price:0,stock:0,category:'streaming',name:'Apple TV+',icon:'',description:'Consulte condições e disponibilidade.'},
+{id:'globoplay',price:0,stock:0,category:'streaming',name:'Globoplay',icon:'',description:'Consulte condições e disponibilidade.'},
+{id:'telecine',price:0,stock:0,category:'streaming',name:'Telecine',icon:'',description:'Consulte condições e disponibilidade.'},
+{id:'mubi',price:0,stock:0,category:'streaming',name:'MUBI',icon:'',description:'Consulte condições e disponibilidade.'},
+{id:'youtube',price:0,stock:0,category:'streaming',name:'YouTube Premium',icon:'',description:'Consulte condições e disponibilidade.'},
+{id:'spotify',price:0,stock:0,category:'streaming',name:'Spotify Premium',icon:'',description:'Consulte condições e disponibilidade.'},
+{id:'canva',price:0,stock:0,category:'premium',name:'Canva Pro',icon:'',description:'Ferramenta premium; somente opções oficiais e autorizadas.'},
+{id:'chatgpt',price:0,stock:0,category:'premium',name:'ChatGPT Pro',icon:'',description:'Planos e acesso somente pelos canais oficiais da plataforma.'},
+{id:'capcut',price:0,stock:0,category:'premium',name:'CapCut Pro',icon:'',description:'Consulte opções oficiais e autorizadas.'},
+{id:'nitro',price:0,stock:0,category:'premium',name:'Discord Nitro',icon:'',description:'Consulte opções oficiais e autorizadas.'},
+{id:'duolingo',price:0,stock:0,category:'premium',name:'Duolingo Super',icon:'',description:'Consulte condições e disponibilidade.'},
+{id:'microsoft',price:0,stock:0,category:'premium',name:'Microsoft 365',icon:'',description:'Licenças legítimas e autorizadas.'},
+{id:'googleone',price:0,stock:0,category:'premium',name:'Google One',icon:'',description:'Consulte condições e disponibilidade.'},
+{id:'adobe',price:0,stock:0,category:'premium',name:'Adobe Creative Cloud',icon:'',description:'Licenças legítimas e autorizadas.'},
+{id:'diamantes',price:0,stock:0,category:'freefire',name:'Diamantes Free Fire',icon:'',description:'Recargas por meios oficiais ou distribuidores autorizados.'},
+{id:'ffservicos',price:0,stock:0,category:'freefire',name:'Serviços para Free Fire',icon:'',description:'Consulte serviços permitidos pelas regras do jogo.'},
+{id:'robux',price:0,stock:0,category:'roblox',name:'Robux',icon:'',description:'Aquisição somente por meios oficiais e autorizados.'},
+{id:'bloxfruits',price:0,stock:0,category:'roblox',name:'Itens de Blox Fruits',icon:'',description:'Itens negociáveis dentro das regras da experiência.'},
+{id:'perms',price:0,stock:0,category:'roblox',name:'Frutas permanentes',icon:'',description:'Consulte apenas opções de negociação permitidas no jogo.'},
+{id:'gamepasses',price:0,stock:0,category:'roblox',name:'Gamepasses',icon:'',description:'Consulte opções disponíveis por meios autorizados.'},
+{id:'bots',price:0,stock:0,category:'discordcat',name:'Bots para Discord',icon:'',description:'Bots próprios ou licenciados para seu servidor.'},
+{id:'server',price:0,stock:0,category:'discordcat',name:'Servidor Discord pronto',icon:'',description:'Modelos e configuração personalizada de servidor.'},
+{id:'tickets',price:0,stock:0,category:'discordcat',name:'Sistema de Tickets',icon:'',description:'Organização de atendimento para comunidades.'},
+{id:'emojis',price:0,stock:0,category:'discordcat',name:'Packs de emojis',icon:'',description:'Packs próprios ou licenciados.'},
+{id:'socialart',price:0,stock:0,category:'social',name:'Artes para perfil',icon:'',description:'Personalização visual para redes sociais.'},
+{id:'socialtemplates',price:0,stock:0,category:'social',name:'Templates para redes sociais',icon:'',description:'Modelos editáveis para publicações.'},
+{id:'digitalpacks',price:0,stock:0,category:'digital',name:'Packs para lojas',icon:'',description:'Materiais digitais próprios ou licenciados.'},
+{id:'proxies',price:0,stock:0,category:'digital',name:'Proxies legítimos',icon:'',description:'Soluções de rede de fornecedores confiáveis e uso permitido.'},
+{id:'licenses',price:0,stock:0,category:'digital',name:'Licenças de softwares',icon:'',description:'Licenças originais com autorização de distribuição.'},
+{id:'templates',price:0,stock:0,category:'digital',name:'Templates premium',icon:'',description:'Arquivos digitais próprios ou licenciados.'},
 
-{id:'minecraft-license',price:0,stock:0,category:'digital',name:'Minecraft — Edição Original',icon:'⛏️',description:'Orientação sobre opções oficiais e licenças legítimas.'},
+{id:'minecraft-license',price:0,stock:0,category:'digital',name:'Minecraft Original',icon:'⛏️',description:'Orientação sobre opções oficiais e licenças legítimas.'},
 {id:'privacy-suite',price:0,stock:0,category:'premium',name:'Pacote de Privacidade Digital',icon:'🛡️',description:'Informações sobre ferramentas legítimas de privacidade e segurança.'},
-{id:'server-emojis',price:0,stock:0,category:'discordcat',name:'Coleção de Emojis para Discord',icon:'🎨',description:'Pacotes de emojis próprios e personalizados para servidores.'},
-{id:'microtasks-guide',price:0,stock:0,category:'digital',name:'Guia de Microtarefas Online',icon:'🪙',description:'Material informativo; sem promessa de renda ou ganhos garantidos.'},
+{id:'server-emojis',price:0,stock:0,category:'discordcat',name:'Pack de Emojis para Servidor',icon:'🎨',description:'Pacotes de emojis próprios e personalizados para servidores.'},
+{id:'microtasks-guide',price:0,stock:0,category:'digital',name:'Microtarefas Online',icon:'🪙',description:'Material informativo; sem promessa de renda ou ganhos garantidos.'},
 {id:'social-content',price:0,stock:0,category:'social',name:'Criação de Conteúdo para Redes',icon:'📱',description:'Artes e organização de conteúdo; sem venda de seguidores ou engajamento falso.'},
-{id:'panel7',price:0,stock:0,category:'discordcat',name:'Painel Personalizado da Tropa',icon:'🧰',description:'Configuração de painel e recursos próprios para comunidades.'},
-{id:'discord-setup',price:0,stock:0,category:'discordcat',name:'Configuração Discord Lite',icon:'💠',description:'Ajustes de servidor e organização usando recursos oficiais do Discord.'},
-{id:'video-edit',price:0,stock:0,category:'digital',name:'Edição de Vídeos Personalizada',icon:'🎬',description:'Edição de vídeos curtos, cortes e conteúdo para redes.'},
-{id:'obs-setup',price:0,stock:0,category:'digital',name:'Configuração OBS Studio',icon:'🎥',description:'Ajuda com cenas, fontes e configurações do OBS Studio.'},
-{id:'android-guide',price:0,stock:0,category:'digital',name:'Otimização e Ajustes Android',icon:'📲',description:'Tutorial de configurações seguras para melhorar a organização do aparelho.'}
+{id:'panel7',price:0,stock:0,category:'discordcat',name:'Painel do 7',icon:'🧰',description:'Configuração de painel e recursos próprios para comunidades.'},
+{id:'discord-setup',price:0,stock:0,category:'discordcat',name:'Discord Lite',icon:'💠',description:'Ajustes de servidor e organização usando recursos oficiais do Discord.'},
+{id:'video-edit',price:0,stock:0,category:'digital',name:'Faço sua edição',icon:'🎬',description:'Edição de vídeos curtos, cortes e conteúdo para redes.'},
+{id:'obs-setup',price:0,stock:0,category:'digital',name:'OBS Lite',icon:'🎥',description:'Ajuda com cenas, fontes e configurações do OBS Studio.'},
+{id:'android-guide',price:0,stock:0,category:'digital',name:'Tutorial de otimização para Android',icon:'📲',description:'Tutorial de configurações seguras para melhorar a organização do aparelho.'},
+
+// ASSINATURAS — catálogo inicial, indisponível até configuração manual
+{id:'assin-rockstar',price:0,stock:0,category:'gamescat',name:'Contas Rockstar',icon:'🎮',description:'Cadastro informativo; indisponível até validação e configuração manual.'},
+
+// DISCORD — itens cadastrados com estoque zero
+{id:'nitro-link',price:0.80,stock:0,category:'discordcat',name:'Link Nitro',icon:'💜',description:'Estoque zerado; indisponível no momento.'},
+{id:'boost-2',price:3.00,stock:0,category:'discordcat',name:'2 Impulsos',icon:'🚀',description:'Estoque zerado; indisponível no momento.'},
+{id:'boost-8',price:7.50,stock:0,category:'discordcat',name:'8 Impulsos',icon:'🚀',description:'Estoque zerado; indisponível no momento.'},
+{id:'discord-2017',price:0,stock:0,category:'discordcat',name:'Conta Discord 2017',icon:'💬',description:'Cadastro informativo; indisponível até validação e configuração manual.'},
+{id:'discord-2019',price:0,stock:0,category:'discordcat',name:'Conta Discord 2019',icon:'💬',description:'Cadastro informativo; indisponível até validação e configuração manual.'},
+{id:'discord-2020',price:0,stock:0,category:'discordcat',name:'Conta Discord 2020',icon:'💬',description:'Cadastro informativo; indisponível até validação e configuração manual.'},
+{id:'discord-2026',price:0,stock:0,category:'discordcat',name:'Conta Discord 2026',icon:'💬',description:'Cadastro informativo; indisponível até validação e configuração manual.'},
+{id:'discord-activation',price:2.00,stock:0,category:'discordcat',name:'Ativação Discord',icon:'⚙️',description:'Estoque zerado; indisponível no momento.'},
+
+// GAMES — catálogo inicial, valores e estoques zerados
+{id:'games-robux',price:0,stock:0,category:'gamescat',name:'Robux',icon:'🪙',description:'Produto cadastrado; disponibilidade será configurada manualmente.'},
+{id:'steam-accounts',price:0,stock:0,category:'gamescat',name:'Contas Steam',icon:'🎮',description:'Cadastro informativo; indisponível até validação e configuração manual.'},
+{id:'steam-keys',price:0,stock:0,category:'gamescat',name:'Steam Keys',icon:'🔑',description:'Produto cadastrado; disponibilidade será configurada manualmente.'},
+{id:'games-freefire',price:0,stock:0,category:'gamescat',name:'Free Fire',icon:'🔥',description:'Produto cadastrado; disponibilidade será configurada manualmente.'},
+
+// SERVIÇOS DE CONFIGURAÇÃO PARA DISCORD
+{id:'ready-stores',price:2.50,stock:100,category:'orgs',name:'Lojas prontas para Discord',icon:'🏪',description:'Modelo de loja para servidor Discord, com estrutura personalizável.'},
+{id:'ready-orgs',price:3.00,stock:100,category:'orgs',name:'ORGs prontas para Discord',icon:'🏢',description:'Estrutura de ORG para comunidade Discord, personalizável.'}
 ];
 const categories=[
 {id:'streaming',name:'📺 SÓ AS BRABAS — STREAMING',icon:'📺'},
@@ -79,7 +102,9 @@ const categories=[
 {id:'roblox',name:'🎮 IMPÉRIO ROBLOX',icon:'🎮'},
 {id:'discordcat',name:'💬 CENTRAL DA TROPA — DISCORD',icon:'💬'},
 {id:'social',name:'📱 FAMA NA PISTA — REDES SOCIAIS',icon:'📱'},
-{id:'digital',name:'💻 MERCADORIA DIGITAL',icon:'💻'}
+{id:'digital',name:'💻 MERCADORIA DIGITAL',icon:'💻'},
+{id:'gamescat',name:'🎮 GAMES',icon:'🎮'},
+{id:'orgs',name:'🏪 ORGS OU LOJAS PRONTAS PARA DISCORD',icon:'🏪'}
 ];
 let cart=[];
 const money=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
