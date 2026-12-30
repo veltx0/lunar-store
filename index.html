@@ -1,119 +1,205 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08070a">
-<title>TROPA DO 7 | Catálogo Digital</title>
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TROPA DO 7</title>
+<meta name="claude:search" content="Loja digital TROPA DO 7 com catálogo por categorias, busca, carrinho, pagamento por Pix, avaliações e suporte pelo Discord. Visual urbano em preto, vermelho e dourado.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#08070a;--panel:#171116;--blue:#c51f2f;--cyan:#d8ad55;--white:#f4f7ff;--muted:#929bad;--border:rgba(216,173,85,.22)}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;padding-bottom:75px;overflow-x:hidden}#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}header,main,footer{position:relative;z-index:1}header{height:76px;padding:10px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#08070aed;border-bottom:1px solid var(--border);backdrop-filter:blur(15px);position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none}.mark{width:39px;height:39px;border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;color:var(--cyan);background:#251015;font-size:20px}.logo{font-weight:900;font-size:20px}.logo span{color:var(--blue)}.verified{color:var(--cyan)}.year{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:2px;background:#3d1016;padding:5px 13px;border-radius:0 0 9px 9px;white-space:nowrap}.actions{display:flex;gap:8px}.icon{width:42px;height:42px;border:1px solid var(--border);border-radius:12px;background:#0c1220;color:white;font-size:19px;cursor:pointer}.icon.cart{background:#4a1018}main{max-width:1200px;margin:auto}.hero{margin:17px 16px 10px;padding:28px;min-height:240px;border:1px solid var(--border);border-radius:17px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(8,7,10,.96),rgba(8,7,10,.55)),url('./Banner%20urbano%20dourado_%20Tropa%20do%207.png') center/cover no-repeat}.hero-content{max-width:560px}.tag{display:inline-block;padding:7px 12px;border:1px solid var(--border);border-radius:20px;background:#c51f2f1c;color:#f0d99d;font-size:11px;margin-bottom:14px}.hero h1{font-size:clamp(31px,5vw,49px);line-height:1.07;margin-bottom:13px;letter-spacing:-1px}.hero h1 span{color:var(--cyan)}.hero p{color:#b5c2d7;line-height:1.6;font-size:14px;margin-bottom:18px}.primary{border:0;border-radius:10px;background:linear-gradient(135deg,#7e1420,#c51f2f);color:white;padding:13px 20px;font-weight:800;cursor:pointer}.coupon,.trust{margin:10px 16px;border:1px solid var(--border);border-radius:13px;background:#171116d9}.coupon{display:flex;align-items:center;justify-content:space-between;padding:13px 16px}.coupon small{display:block;color:var(--muted);margin-bottom:4px}.coupon strong{letter-spacing:1px}.copy{background:#142b4b;color:#f5e5bd;border:1px solid var(--border);padding:10px 13px;border-radius:9px;font-weight:bold}.trust{display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;margin-bottom:25px}.trust div{text-align:center;padding:15px 5px;font-size:13px;font-weight:bold}.trust div+div{border-left:1px solid var(--border)}.trust span{color:var(--cyan);margin-right:5px}.section{padding:10px 16px 22px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.head h2{font-size:23px}.search{width:125px;max-width:45%;padding:10px;border:1px solid var(--border);border-radius:9px;background:#130e13;color:white}.rail{display:flex;gap:9px;overflow-x:auto;padding:2px 0 13px;scrollbar-width:none}.chip{white-space:nowrap;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#130e13;color:#c7d5e9;font-weight:bold;font-size:12px;cursor:pointer}.chip.active,.chip:hover{background:#12345d;border-color:var(--blue);color:white}.cat-section{padding:8px 16px 22px;scroll-margin-top:90px}.cat-section h2{font-size:20px;margin-bottom:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,#10192a,#100d12);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.25s}.card:hover{transform:translateY(-4px);border-color:#d8ad5588;box-shadow:0 10px 28px #b51d2a1a}.visual{height:135px;display:grid;place-items:center;background:radial-gradient(circle,#c51f2f38,transparent 60%),linear-gradient(135deg,#241016,#080d19);border-bottom:1px solid var(--border);font-size:45px;color:#e8c879}.info{padding:13px}.info h3{font-size:14px;line-height:1.35;min-height:36px;margin-bottom:10px}.old{font-size:11px;color:#778398;text-decoration:line-through;min-height:14px}.price-line{display:flex;justify-content:space-between;align-items:center;gap:5px}.price{font-size:22px;font-weight:900}.discount{font-size:10px;color:#75e1b1;border:1px solid #1faa704d;background:#1faa701a;padding:4px 6px;border-radius:6px}.pix{font-size:12px;color:var(--muted);margin:3px 0 12px}.desc{font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:12px;min-height:34px}.product-btn{width:100%;padding:12px;border:1px solid #c51f2f66;border-radius:9px;background:#761522;color:white;font-weight:800;cursor:pointer}.product-btn:disabled{background:#151b29;border-color:#293347;color:#778398;cursor:not-allowed}.empty{grid-column:1/-1;padding:22px;border:1px dashed var(--border);border-radius:12px;color:var(--muted);text-align:center;font-size:13px}.reviews,.help{margin:8px 16px 25px;padding:18px;border:1px solid var(--border);border-radius:15px;background:#171116d9}.review-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.review-head h2{font-size:20px;margin-bottom:5px}.review-head p,.review-card p{font-size:12px;color:var(--muted)}.rating{text-align:right}.rating b{font-size:26px}.stars{color:#d8ad55;letter-spacing:2px}.review-card{padding:14px;border:1px solid var(--border);border-radius:11px}.review-card strong{font-size:14px}.review-card p{margin-top:8px}.steps{display:grid;gap:10px;margin:10px 16px 25px}.step,.faq details{border:1px solid var(--border);border-radius:12px;background:#171116d9}.step{display:flex;gap:13px;align-items:center;padding:15px}.step i{font-style:normal;color:var(--cyan);font-size:23px}.step strong{font-size:14px}.step p{font-size:12px;color:var(--muted);margin-top:4px}.help h3{font-size:17px;margin-bottom:7px}.help p{font-size:13px;color:var(--muted);margin-bottom:14px}.discord{display:block;text-align:center;padding:13px;border:1px solid var(--border);border-radius:10px;background:#5d111a;color:white;text-decoration:none;font-weight:bold}.faq{padding:0 16px 30px}.faq h2{font-size:23px;margin-bottom:15px}.faq details{margin-bottom:9px}.faq summary{padding:17px 15px;cursor:pointer;font-size:14px;font-weight:bold;list-style:none}.faq summary:before{content:'▸';color:var(--cyan);margin-right:10px}.faq details[open] summary:before{content:'▾'}.answer{padding:0 15px 15px 34px;color:var(--muted);font-size:13px;line-height:1.6}footer{padding:24px 16px;text-align:center;color:#778398;border-top:1px solid var(--border);font-size:12px;background:#09080b}.bottom{display:none}.cart-panel{display:none;position:fixed;z-index:30;right:0;top:0;height:100dvh;width:min(390px,100vw);padding:23px;background:#130e13;border-left:1px solid var(--border);box-shadow:-15px 0 50px #0009;overflow:auto}.cart-panel.open{display:block}.cart-head{display:flex;justify-content:space-between;margin-bottom:22px}.close{border:0;background:none;color:white;font-size:27px}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);font-size:13px}.remove{background:none;border:0;color:#ff9292;cursor:pointer}.total{margin-top:22px;font-size:20px;font-weight:bold}.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}.reveal.visible{opacity:1;transform:none}
-.checkout{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}.checkout label{display:block;font-size:13px;font-weight:bold;margin:12px 0 7px}.checkout select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:#0c0b10;color:white}.checkout-btn{width:100%;margin-top:13px;padding:13px;border:0;border-radius:9px;background:linear-gradient(135deg,#8d1724,#c51f2f);color:white;font-weight:800;cursor:pointer}.pix-box{display:none;margin-top:14px;padding:14px;border:1px solid #d8ad5577;border-radius:11px;background:#21151a}.pix-box.show{display:block}.pix-box p{font-size:12px;color:#c6bdc2;line-height:1.5;margin:7px 0}.pix-key{display:block;word-break:break-all;padding:10px;background:#0b090d;border-radius:8px;color:#f2d58a;font-size:12px;margin:9px 0}.copy-pix{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:#3b1820;color:white;font-weight:bold;cursor:pointer}.@media(min-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.visual{height:165px}}
-@media(max-width:600px){header{height:72px;padding:12px 4%}.logo{font-size:18px}.mark{width:36px;height:36px}.icon{width:38px;height:38px}.hero{margin:13px 12px 9px;padding:22px 18px;min-height:225px}.hero h1{font-size:34px}.coupon,.trust,.reviews,.help{margin-left:12px;margin-right:12px}.section,.faq{padding-left:12px;padding-right:12px}.cat-section{padding-left:12px;padding-right:12px}.grid{gap:10px}.visual{height:105px;font-size:36px}.info{padding:10px}.info h3{font-size:13px}.price{font-size:20px}.desc{font-size:11px}.steps{margin-left:12px;margin-right:12px}.bottom{position:fixed;bottom:0;left:0;right:0;height:68px;z-index:15;display:flex;justify-content:space-around;align-items:center;background:#08070af7;border-top:1px solid var(--border)}.bottom a,.bottom button{display:flex;flex-direction:column;align-items:center;gap:4px;color:#9ba9c0;text-decoration:none;background:none;border:0;font-size:10px}.bottom span{font-size:20px;color:var(--cyan)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style></head>
-<body><canvas id="fireworks"></canvas>
-<header><a class="brand" href="#inicio"><span class="mark">✦</span><span class="logo">TROPA <span>DO 7</span></span><span class="verified">✧</span></a><div class="year">🏴 LOJA DIGITAL DA TROPA</div><div class="actions"><button class="icon" aria-label="Buscar" onclick="document.getElementById('busca').focus();document.getElementById('catalogo').scrollIntoView()">⌕</button><button class="icon cart" onclick="window.open('https://discord.gg/NSSfXpABr','_blank','noopener,noreferrer')">💬</button></div></header>
-<main id="inicio"><section class="hero reveal"><div class="hero-content"><span class="tag">🏴 TROPA DO 7 · CATÁLOGO OFICIAL</span><h1>A tropa tem <span>o que você procura.</span></h1><p>Streaming, games e produtos digitais. Consulte a disponibilidade e as condições com a equipe.</p><button class="primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">VER O CATÁLOGO ↘</button></div></section>
-<div class="coupon reveal"><div><small>🏴 TROPA DO 7</small><strong>PROCEDÊNCIA • RESPEITO • VISÃO</strong></div><a class="copy" href="https://discord.gg/NSSfXpABr" target="_blank" rel="noopener noreferrer">CHAMAR NO DISCORD</a></div>
-<div class="trust reveal"><div><span>✦</span> Loja digital</div><div><span>◇</span> Entrega digital</div><div><span>♧</span> Suporte</div></div>
-<section class="section reveal" id="catalogo"><div class="head"><h2>CATÁLOGO DA TROPA</h2><input class="search" id="busca" type="search" placeholder="⌕ Buscar" oninput="renderCatalog()"></div><div class="rail"><button class="chip active" onclick="jump('todos',this)">🏴 TODOS</button><button class="chip" onclick="jump('streaming',this)">📺 SÓ AS BRABAS</button><button class="chip" onclick="jump('premium',this)">💎 ACESSO VIP</button><button class="chip" onclick="jump('freefire',this)">🔥 PATRÃO DO FF</button><button class="chip" onclick="jump('roblox',this)">🎮 IMPÉRIO ROBLOX</button><button class="chip" onclick="jump('discordcat',this)">💬 CENTRAL DA TROPA</button><button class="chip" onclick="jump('social',this)">📱 FAMA NA PISTA</button><button class="chip" onclick="jump('digital',this)">💻 MERCADORIA DIGITAL</button><button class="chip" onclick="jump('orgs',this)">🏪 ORGS E LOJAS</button></div></section><div id="catalog-sections"></div>
-<section class="reviews reveal"><div class="review-head"><div><h2>Avaliações da loja</h2><p>Opiniões dos clientes sobre nossos produtos</p></div><div class="rating"><b>—/5</b><div class="stars">★★★★★</div><p>Em breve</p></div></div><div class="review-card"><div class="stars">★★★★★</div><strong>Seja o primeiro a avaliar!</strong><p>As avaliações aparecerão aqui quando a loja começar a receber comentários.</p></div></section>
-<section class="steps reveal"><div class="step"><i>⌕</i><div><strong>Escolha seu produto</strong><p>Explore o catálogo</p></div></div><div class="step"><i>☷</i><div><strong>Confira os detalhes</strong><p>Veja condições e opções</p></div></div><div class="step"><i>🛒</i><div><strong>Finalize seu pedido</strong><p>Acompanhe as informações do pedido</p></div></div></section>
-<section class="help reveal" id="suporte"><h3>Precisa de ajuda para escolher?</h3><p>Tire suas dúvidas sobre os produtos e a entrega com nossa equipe.</p><a class="discord" href="https://discord.gg/NSSfXpABr" target="_blank" rel="noopener noreferrer">♧ Falar no Discord ↗</a></section>
-<section class="faq reveal"><h2>Perguntas frequentes</h2><details><summary>Como faço uma compra?</summary><div class="answer">Confira o preço e o estoque de cada item. Produtos com estoque zero aparecem indisponíveis até a equipe atualizar a quantidade.</div></details><details><summary>Como recebo meu produto?</summary><div class="answer">A equipe confirma a disponibilidade, a procedência e as condições antes de qualquer pedido.</div></details><details><summary>Quais formas de pagamento estão disponíveis?</summary><div class="answer">Você pode selecionar Pix no carrinho. A chave só aparece depois que essa forma de pagamento for escolhida. A confirmação do pedido é feita pela equipe.</div></details><details><summary>Como tiro dúvidas antes de comprar?</summary><div class="answer">Entre no servidor oficial da TROPA DO 7 pelo botão de suporte no Discord.</div></details><details><summary>Onde consulto as regras da loja?</summary><div class="answer">Não oferecemos hacks, contas de terceiros, acessos compartilhados ou produtos sem autorização de revenda.</div></details></section></main>
-<footer>© 2027 TROPA DO 7 — Todos os direitos reservados.</footer>
-<nav class="bottom"><a href="#inicio"><span>⌂</span>Início</a><a href="#catalogo"><span>▦</span>Menu</a><a href="#catalogo" onclick="setTimeout(()=>document.getElementById('busca').focus(),250)"><span>⌕</span>Buscar</a><button onclick="window.open('https://discord.gg/NSSfXpABr','_blank','noopener,noreferrer')"><span>💬</span>Discord</button><a href="#suporte"><span>♧</span>Suporte</a></nav>
-<aside class="cart-panel" id="cart-panel"><div class="cart-head"><h2>Atendimento da tropa</h2><button class="close" onclick="window.open('https://discord.gg/NSSfXpABr','_blank','noopener,noreferrer')">×</button></div><div id="cart-items"></div><div class="total">Total: <span id="cart-total">R$ 0,00</span></div><p class="note">Confira os itens e escolha a forma de pagamento. Valores e disponibilidade são confirmados pela equipe antes de concluir o pedido.</p><div class="checkout"><label for="payment-method">Forma de pagamento</label><select id="payment-method" onchange="showPayment()"><option value="">Selecione uma opção</option><option value="pix">Pix</option><option value="discord">Combinar pelo Discord</option></select><div id="pix-box" class="pix-box"><strong>Pagamento via Pix</strong><p>Confira os dados antes de realizar qualquer transferência.</p><p><b>Beneficiário:</b> Enrique Alves da Silva</p><p><b>Chave Pix:</b></p><span class="pix-key" id="pix-key">5eef82c8-5013-4011-ad93-53c5341ab379</span><button class="copy-pix" onclick="copyPix()">Copiar chave Pix</button><p>Após o pagamento, envie o comprovante pelo Discord para a equipe verificar. Não envie dados bancários ou senhas.</p></div><button class="checkout-btn" onclick="continueCheckout()">Continuar</button></div></aside>
+:root{--bg:#070304;--card:#10080a;--line:#32161b;--red:#d0102c;--gold:#e8b84a;--txt:#f6efe6;--dim:#b3a5a0;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit;margin:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--txt);font:16px/1.5 Barlow,Arial,sans-serif}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.15}h2{font-size:2rem;margin-bottom:14px}
+a{color:inherit}img{max-width:100%;display:block}
+.w{max-width:1100px;margin:auto;padding:0 16px}section{margin-top:52px}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:var(--bg);border-bottom:2px solid var(--red)}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0);background:var(--bg);z-index:6}
+header .w{display:flex;gap:10px;align-items:center;height:66px}
+.logo{font:1.4rem Anton,Impact,sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}.logo b{color:var(--gold);font-weight:400;font-size:1.8rem}
+input,select,textarea{font:inherit;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:10px;width:100%}
+header input{max-width:320px}
+.b{font:700 .95rem Barlow,Arial,sans-serif;background:var(--red);color:#fff;border:1px solid var(--red);border-radius:6px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block;transition:.2s}
+.b:hover{filter:brightness(1.2);transform:translateY(-2px)}.b.o{background:none;border-color:var(--gold);color:var(--gold)}
+.b:disabled{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.count{background:var(--red);text-align:center;padding:8px;font-weight:700}.count span{color:#ffe29a;font-variant-numeric:tabular-nums}
+.banner{margin-top:18px;aspect-ratio:21/9;border:1px solid var(--gold);border-radius:12px;overflow:hidden;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(115deg,#180a0c 0 40px,#220b0f 40px 80px)}
+.banner img{width:100%;height:100%;object-fit:cover}.banner strong{font:clamp(2.2rem,9vw,6rem) Anton,Impact,sans-serif;color:var(--gold)}
+h1{font-size:clamp(2rem,6vw,3.6rem);margin:22px 0 14px;max-width:18ch}
+.coupon{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px dashed var(--gold);border-radius:10px;padding:16px;margin-top:28px}
+.coupon b{font:1.7rem Anton,Impact,sans-serif;color:var(--gold)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border-block:1px solid var(--line);text-align:center}.trust a{padding:14px 4px;text-decoration:none;font-weight:700}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}.cats a{white-space:nowrap;text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:30px;font-weight:600}.cats a:hover,.cats a.on{background:var(--gold);color:#160e02}
+.group{margin-top:26px}.group h3{font-size:1.35rem;border-left:5px solid var(--red);padding-left:10px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;transition:.2s}
+.card:hover{border-color:var(--gold);transform:translateY(-4px)}.card img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:6px}
+.price{font-size:1.35rem;font-weight:700;color:var(--gold)}s{color:var(--dim);font-size:.9rem}.tag{background:var(--red);border-radius:4px;padding:1px 6px;font-size:.8rem}
+.empty{color:var(--dim);border:1px dashed var(--line);border-radius:8px;padding:16px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;list-style:none;padding:0;counter-reset:s}
+.steps li{border-top:3px solid var(--gold);padding-top:10px}.steps li:before{counter-increment:s;content:counter(s);font:2.4rem Anton,Impact,sans-serif;color:var(--red);display:block}
+.help{background:var(--red);border-radius:12px;padding:24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}.help .b{background:#090707;border-color:#090707}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700}
+form{display:grid;gap:10px;max-width:520px}
+footer{border-top:2px solid var(--gold);margin-top:60px;padding:30px 0 100px}footer nav{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0}
+dialog{background:var(--card);color:var(--txt);border:1px solid var(--gold);border-radius:12px;width:min(94vw,500px);max-height:88dvh;padding:20px}dialog::backdrop{background:#000c}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}
+.stack{display:grid;gap:10px}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:#160e02;font-weight:700;padding:8px 16px;border-radius:6px;display:none;z-index:9}
+.mob{display:none}.float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:4}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.ny{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#2a070d;color:var(--gold);font-size:.7rem;font-weight:700;padding:2px 14px;border-radius:0 0 10px 10px;white-space:nowrap}
+header{border-bottom:1px solid var(--line)}header .w{height:70px;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;font:700 1.05rem Barlow,Arial}.logo b{font:1.4rem Anton,Impact;background:var(--red);border-radius:10px;width:40px;height:40px;display:grid;place-items:center;flex:none}.logo i{color:var(--gold);font-style:normal}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--txt);display:grid;place-items:center;cursor:pointer;position:relative;flex:none}.ib.r{border-radius:50%;background:#3a0710}.spark{color:var(--gold)}
+.ib .n{position:absolute;top:-4px;right:-4px;background:var(--gold);color:#160e02;border-radius:9px;font-size:.7rem;min-width:18px}
+.hero{margin-top:16px;border:1px solid var(--line);border-radius:14px;min-height:250px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;background:linear-gradient(105deg,#070304 40%,#5c0815 80%,#7a5a14);background-size:cover;background-position:center}
+.pill{background:#2a0b11;border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:.85rem;font-weight:700}.pill span{color:var(--dim);margin-left:6px}
+h1{margin:0;font:700 clamp(2rem,8vw,3.2rem)/1.08 Barlow,Arial;max-width:14ch;text-shadow:0 2px 8px #000}
+.coupon{border:1px solid var(--line);border-radius:12px;margin-top:10px;padding:10px 14px;flex-wrap:nowrap;justify-content:flex-start;background:var(--card)}.coupon div{margin-right:auto;font-size:.9rem;color:var(--dim)}.coupon b{display:block;font:700 1.1rem Barlow;color:var(--txt)}.coupon>svg{color:var(--gold)}
+.trust{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:.9rem}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px}h2{font:700 1.6rem Barlow,Arial}
+.cats a{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 14px;background:var(--card);font-weight:700}.cats a:after{content:"›";color:var(--gold)}
+.group h3{font:700 1.4rem Barlow,Arial;border:0;padding:0}
+.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{padding:0;gap:0;overflow:hidden;border-radius:12px}
+.art{aspect-ratio:1.8;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;padding:8px 10px;background:radial-gradient(circle at 5% 50%,#d0102c,#3a050d 38%,#070304 70%);border-bottom:1px solid var(--line)}
+.art:before{content:"♛ 7";position:absolute;left:10px;top:50%;transform:translateY(-50%);font:1.4rem Anton,Impact;color:var(--gold);border:2px solid var(--gold);border-radius:12px;padding:8px}
+.art strong{font:clamp(1rem,4.5vw,1.6rem)/1.1 Anton,Impact;max-width:64%;font-weight:400}.art small{color:var(--gold);font-size:.7rem}
+.card img{aspect-ratio:1.8;border-radius:0}
+.body{padding:10px;display:flex;flex-direction:column;flex:1;gap:8px}.body>b{line-height:1.25;flex:1}
+.pr{display:flex;justify-content:space-between;align-items:end;gap:4px}.pr small{display:block;color:var(--dim)}.price{display:block}
+.pixi{width:30px;height:30px;border:1px solid #16413c;border-radius:8px;display:grid;place-items:center;flex:none}.pixi:before{content:"";width:11px;height:11px;background:#32bcad;transform:rotate(45deg);border-radius:2px}
+.tag{background:#0c2a1c;color:#4ade80}.card .b{background:#6e0718;width:100%;padding:12px 6px}
+.out{position:absolute;top:0;left:0;background:var(--red);font-size:.75rem;font-weight:700;padding:3px 10px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}.box .grid{grid-template-columns:1fr}.box .card{padding:14px}
+.avg{font:700 2rem Barlow;white-space:nowrap}
+.mob>*{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}.mob>:first-child{color:var(--gold)}.mob .bag svg{background:var(--red);border-radius:8px;box-sizing:content-box;padding:5px;margin:-5px}
+@media(max-width:700px){.float{display:none}.mob{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;padding-bottom:env(safe-area-inset-bottom,0);background:#10070a;border-top:1px solid var(--line);z-index:4}.mob>*{background:none;border:0;color:var(--dim);font:600 .75rem Barlow,Arial;padding:12px 0 8px;text-decoration:none}.mob>:first-child{color:var(--gold)}
+.grid{grid-template-columns:1fr 1fr;gap:10px}.art:before{font-size:.9rem;padding:4px;left:6px}.logo{font-size:.95rem}.spark{display:none}}
+@media(min-width:420px) and (max-width:700px){.spark{display:grid}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="w"><button class="ib r spark" data-a="coupon-info" aria-label="Ano-Novo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg></button><a class="logo" href="#inicio"><b>7</b><span>TROPA DO 7 <i>✔</i></span></a>
+<button class="ib" data-a="search" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5"/></svg></button><button class="ib" data-a="login" aria-label="Entrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 100 8 4 4 0 000-8zM4 21c1-8 15-8 16 0"/></svg></button><button class="ib r" data-a="cart" aria-label="Carrinho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h3l2 11h10l3-8H7M9 20h.1M18 20h.1"/></svg><span class="n">0</span></button></div><div class="ny">✦ ANO-NOVO 2027 ✦</div></header>
+<main class="w" id="inicio">
+<div class="hero" id="banner"><div class="pill">✨ Réveillon 2027 <span id="cd"></span></div><h1>Seus produtos digitais em um só lugar.</h1><a class="b" href="#loja">Ver produtos ↘</a></div>
+<div class="coupon" id="coupon"></div>
+<div class="trust"><a href="#avaliacoes" id="nota">★ Avaliações</a><a href="#como">📦 Entrega digital</a><a class="dc">🎧 Suporte</a></div>
+<section id="loja" style="margin-top:28px"><div class="head"><h2>Explore o catálogo</h2><button class="b o" data-a="search">Buscar</button></div><input id="q2" type="search" placeholder="Buscar no catálogo" aria-label="Buscar no catálogo" hidden><nav class="cats" id="cats" aria-label="Categorias" style="margin-top:12px"></nav><div id="list"></div></section>
+<section id="avaliacoes" class="box"><div class="head"><div><h2>Avaliações da loja</h2><small>Opiniões dos clientes sobre nossos produtos</small></div><div id="media"></div></div><div class="grid" id="revs"></div>
+<details><summary>Avaliar a loja</summary><form id="rf" style="margin-top:12px"><input name="nome" required maxlength="40" placeholder="Seu nome" aria-label="Seu nome"><select name="nota" aria-label="Nota"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select><textarea name="texto" required maxlength="400" placeholder="Seu comentário" aria-label="Comentário"></textarea><button class="b">Registrar avaliação</button><small>A avaliação fica salva neste aparelho. Para aparecer para todos, envie o texto copiado no nosso Discord.</small></form></details></section>
+<section id="como"><h2>Como comprar</h2><ol class="steps"><li><h3>Escolha o produto</h3>Navegue pelas categorias ou use a busca.</li><li><h3>Confira os detalhes</h3>Selecione a opção e adicione ao carrinho.</li><li><h3>Pague e envie</h3>Pague com Pix e mande o pedido com o comprovante no Discord.</li></ol></section>
+<section class="help"><div><h2>Precisa de ajuda para escolher?</h2>Tire dúvidas sobre produtos e entrega.</div><a class="b dc">Falar no Discord</a></section>
+<section id="faq"><h2>Perguntas frequentes</h2>
+<details><summary>Como faço uma compra?</summary>Escolha um produto, selecione a opção, adicione ao carrinho e finalize o pedido.</details>
+<details><summary>Como recebo meu produto?</summary>A entrega depende do produto. Confirme as condições no Discord.</details>
+<details><summary>Quais formas de pagamento existem?</summary>Pix.</details>
+<details><summary>Como tiro dúvidas antes de comprar?</summary>Fale com a equipe no <a class="dc">Discord oficial</a>.</details>
+<details><summary>Onde vejo as regras da loja?</summary>Nos <a href="#termos" data-a="terms">termos da loja</a>.</details></section>
+</main>
+<footer id="termos"><div class="w"><span class="logo">TROPA DO <b>7</b></span><nav><a href="#inicio">Início</a><a href="#loja">Categorias</a><a href="#loja" data-a="cart">Carrinho</a><a href="#termos" data-a="terms">Termos</a><a class="dc">Suporte no Discord</a></nav><small>© 2026 TROPA DO 7. Todos os direitos reservados. Loja digital.</small></div></footer>
+<a class="b float dc">Dúvidas? Fale no Discord</a>
+<nav class="mob"><a href="#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Início</a><a href="#loja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Menu</a><button data-a="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5"/></svg>Buscar</button><button class="bag" data-a="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v14H4zM8 11c0 5 8 5 8 0"/></svg><span>Sacola (<b class="n">0</b>)</span></button><a class="dc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3M4 14h3v6H4zM17 14h3v6h-3z"/></svg>Suporte</a></nav>
+<dialog id="dlg"><div id="dc" class="stack"></div><button class="b o" data-a="close" style="margin-top:14px">Fechar</button></dialog>
+<div id="toast" role="status"></div>
 <script>
-// Catálogo de consulta: produtos sujeitos à disponibilidade e a canais de fornecimento autorizados.
-const products=[
-{id:'netflix',price:0,stock:0,category:'streaming',name:'Netflix',icon:'',description:'Consulte planos e opções disponíveis por canais autorizados.'},
-{id:'prime',price:0,stock:0,category:'streaming',name:'Prime Video',icon:'',description:'Consulte condições e disponibilidade.'},
-{id:'disney',price:0,stock:0,category:'streaming',name:'Disney+',icon:'',description:'Consulte condições e disponibilidade.'},
-{id:'max',price:0,stock:0,category:'streaming',name:'HBO Max',icon:'',description:'Consulte condições e disponibilidade.'},
-{id:'crunchyroll',price:0,stock:0,category:'streaming',name:'Crunchyroll',icon:'',description:'Entre em contato para consultar opções autorizadas.'},
-{id:'paramount',price:0,stock:0,category:'streaming',name:'Paramount+',icon:'',description:'Consulte condições e disponibilidade.'},
-{id:'appletv',price:0,stock:0,category:'streaming',name:'Apple TV+',icon:'',description:'Consulte condições e disponibilidade.'},
-{id:'globoplay',price:0,stock:0,category:'streaming',name:'Globoplay',icon:'',description:'Consulte condições e disponibilidade.'},
-{id:'telecine',price:0,stock:0,category:'streaming',name:'Telecine',icon:'',description:'Consulte condições e disponibilidade.'},
-{id:'mubi',price:0,stock:0,category:'streaming',name:'MUBI',icon:'',description:'Consulte condições e disponibilidade.'},
-{id:'youtube',price:0,stock:0,category:'streaming',name:'YouTube Premium',icon:'',description:'Consulte condições e disponibilidade.'},
-{id:'spotify',price:0,stock:0,category:'streaming',name:'Spotify Premium',icon:'',description:'Consulte condições e disponibilidade.'},
-{id:'canva',price:0,stock:0,category:'premium',name:'Canva Pro',icon:'',description:'Ferramenta premium; somente opções oficiais e autorizadas.'},
-{id:'chatgpt',price:0,stock:0,category:'premium',name:'ChatGPT Pro',icon:'',description:'Planos e acesso somente pelos canais oficiais da plataforma.'},
-{id:'capcut',price:0,stock:0,category:'premium',name:'CapCut Pro',icon:'',description:'Consulte opções oficiais e autorizadas.'},
-{id:'nitro',price:0,stock:0,category:'premium',name:'Discord Nitro',icon:'',description:'Consulte opções oficiais e autorizadas.'},
-{id:'duolingo',price:0,stock:0,category:'premium',name:'Duolingo Super',icon:'',description:'Consulte condições e disponibilidade.'},
-{id:'microsoft',price:0,stock:0,category:'premium',name:'Microsoft 365',icon:'',description:'Licenças legítimas e autorizadas.'},
-{id:'googleone',price:0,stock:0,category:'premium',name:'Google One',icon:'',description:'Consulte condições e disponibilidade.'},
-{id:'adobe',price:0,stock:0,category:'premium',name:'Adobe Creative Cloud',icon:'',description:'Licenças legítimas e autorizadas.'},
-{id:'diamantes',price:0,stock:0,category:'freefire',name:'Diamantes Free Fire',icon:'',description:'Recargas por meios oficiais ou distribuidores autorizados.'},
-{id:'ffservicos',price:0,stock:0,category:'freefire',name:'Serviços para Free Fire',icon:'',description:'Consulte serviços permitidos pelas regras do jogo.'},
-{id:'robux',price:0,stock:0,category:'roblox',name:'Robux',icon:'',description:'Aquisição somente por meios oficiais e autorizados.'},
-{id:'bloxfruits',price:0,stock:0,category:'roblox',name:'Itens de Blox Fruits',icon:'',description:'Itens negociáveis dentro das regras da experiência.'},
-{id:'perms',price:0,stock:0,category:'roblox',name:'Frutas permanentes',icon:'',description:'Consulte apenas opções de negociação permitidas no jogo.'},
-{id:'gamepasses',price:0,stock:0,category:'roblox',name:'Gamepasses',icon:'',description:'Consulte opções disponíveis por meios autorizados.'},
-{id:'bots',price:0,stock:0,category:'discordcat',name:'Bots para Discord',icon:'',description:'Bots próprios ou licenciados para seu servidor.'},
-{id:'server',price:0,stock:0,category:'discordcat',name:'Servidor Discord pronto',icon:'',description:'Modelos e configuração personalizada de servidor.'},
-{id:'tickets',price:0,stock:0,category:'discordcat',name:'Sistema de Tickets',icon:'',description:'Organização de atendimento para comunidades.'},
-{id:'emojis',price:0,stock:0,category:'discordcat',name:'Packs de emojis',icon:'',description:'Packs próprios ou licenciados.'},
-{id:'socialart',price:0,stock:0,category:'social',name:'Artes para perfil',icon:'',description:'Personalização visual para redes sociais.'},
-{id:'socialtemplates',price:0,stock:0,category:'social',name:'Templates para redes sociais',icon:'',description:'Modelos editáveis para publicações.'},
-{id:'digitalpacks',price:0,stock:0,category:'digital',name:'Packs para lojas',icon:'',description:'Materiais digitais próprios ou licenciados.'},
-{id:'proxies',price:0,stock:0,category:'digital',name:'Proxies legítimos',icon:'',description:'Soluções de rede de fornecedores confiáveis e uso permitido.'},
-{id:'licenses',price:0,stock:0,category:'digital',name:'Licenças de softwares',icon:'',description:'Licenças originais com autorização de distribuição.'},
-{id:'templates',price:0,stock:0,category:'digital',name:'Templates premium',icon:'',description:'Arquivos digitais próprios ou licenciados.'},
-
-{id:'minecraft-license',price:0,stock:0,category:'digital',name:'Minecraft Original',icon:'⛏️',description:'Orientação sobre opções oficiais e licenças legítimas.'},
-{id:'privacy-suite',price:0,stock:0,category:'premium',name:'Pacote de Privacidade Digital',icon:'🛡️',description:'Informações sobre ferramentas legítimas de privacidade e segurança.'},
-{id:'server-emojis',price:0,stock:0,category:'discordcat',name:'Pack de Emojis para Servidor',icon:'🎨',description:'Pacotes de emojis próprios e personalizados para servidores.'},
-{id:'microtasks-guide',price:0,stock:0,category:'digital',name:'Microtarefas Online',icon:'🪙',description:'Material informativo; sem promessa de renda ou ganhos garantidos.'},
-{id:'social-content',price:0,stock:0,category:'social',name:'Criação de Conteúdo para Redes',icon:'📱',description:'Artes e organização de conteúdo; sem venda de seguidores ou engajamento falso.'},
-{id:'panel7',price:0,stock:0,category:'discordcat',name:'Painel do 7',icon:'🧰',description:'Configuração de painel e recursos próprios para comunidades.'},
-{id:'discord-setup',price:0,stock:0,category:'discordcat',name:'Discord Lite',icon:'💠',description:'Ajustes de servidor e organização usando recursos oficiais do Discord.'},
-{id:'video-edit',price:0,stock:0,category:'digital',name:'Faço sua edição',icon:'🎬',description:'Edição de vídeos curtos, cortes e conteúdo para redes.'},
-{id:'obs-setup',price:0,stock:0,category:'digital',name:'OBS Lite',icon:'🎥',description:'Ajuda com cenas, fontes e configurações do OBS Studio.'},
-{id:'android-guide',price:0,stock:0,category:'digital',name:'Tutorial de otimização para Android',icon:'📲',description:'Tutorial de configurações seguras para melhorar a organização do aparelho.'},
-
-// ASSINATURAS — catálogo inicial, indisponível até configuração manual
-{id:'assin-rockstar',price:0,stock:0,category:'gamescat',name:'Contas Rockstar',icon:'🎮',description:'Cadastro informativo; indisponível até validação e configuração manual.'},
-
-// DISCORD — itens cadastrados com estoque zero
-{id:'nitro-link',price:0.80,stock:0,category:'discordcat',name:'Link Nitro',icon:'💜',description:'Estoque zerado; indisponível no momento.'},
-{id:'boost-2',price:3.00,stock:0,category:'discordcat',name:'2 Impulsos',icon:'🚀',description:'Estoque zerado; indisponível no momento.'},
-{id:'boost-8',price:7.50,stock:0,category:'discordcat',name:'8 Impulsos',icon:'🚀',description:'Estoque zerado; indisponível no momento.'},
-{id:'discord-2017',price:0,stock:0,category:'discordcat',name:'Conta Discord 2017',icon:'💬',description:'Cadastro informativo; indisponível até validação e configuração manual.'},
-{id:'discord-2019',price:0,stock:0,category:'discordcat',name:'Conta Discord 2019',icon:'💬',description:'Cadastro informativo; indisponível até validação e configuração manual.'},
-{id:'discord-2020',price:0,stock:0,category:'discordcat',name:'Conta Discord 2020',icon:'💬',description:'Cadastro informativo; indisponível até validação e configuração manual.'},
-{id:'discord-2026',price:0,stock:0,category:'discordcat',name:'Conta Discord 2026',icon:'💬',description:'Cadastro informativo; indisponível até validação e configuração manual.'},
-{id:'discord-activation',price:2.00,stock:0,category:'discordcat',name:'Ativação Discord',icon:'⚙️',description:'Estoque zerado; indisponível no momento.'},
-
-// GAMES — catálogo inicial, valores e estoques zerados
-{id:'games-robux',price:0,stock:0,category:'gamescat',name:'Robux',icon:'🪙',description:'Produto cadastrado; disponibilidade será configurada manualmente.'},
-{id:'steam-accounts',price:0,stock:0,category:'gamescat',name:'Contas Steam',icon:'🎮',description:'Cadastro informativo; indisponível até validação e configuração manual.'},
-{id:'steam-keys',price:0,stock:0,category:'gamescat',name:'Steam Keys',icon:'🔑',description:'Produto cadastrado; disponibilidade será configurada manualmente.'},
-{id:'games-freefire',price:0,stock:0,category:'gamescat',name:'Free Fire',icon:'🔥',description:'Produto cadastrado; disponibilidade será configurada manualmente.'},
-
-// SERVIÇOS DE CONFIGURAÇÃO PARA DISCORD
-{id:'ready-stores',price:2.50,stock:100,category:'orgs',name:'Lojas prontas para Discord',icon:'🏪',description:'Modelo de loja para servidor Discord, com estrutura personalizável.'},
-{id:'ready-orgs',price:3.00,stock:100,category:'orgs',name:'ORGs prontas para Discord',icon:'🏢',description:'Estrutura de ORG para comunidade Discord, personalizável.'}
+/* ===== EDITE AQUI ===== */
+const LOJA={
+ discord:"https://discord.gg/NSSfXpABr",
+ banner:"",               // endereço ou data: URI do banner
+ pix:"",                  // chave Pix
+ recebedor:"",            // nome que aparece no Pix
+ cupom:{codigo:"",desconto:0}, // desconto em %
+ avaliacoes:[],           // {nome,nota,texto,data}
+ produtos:[]
+ /* formato: {id:"x",cat:"STEAM",nome:"...",img:"",preco:0,precoAntigo:0,disponivel:true,
+    opcoes:[{nome:"...",preco:0,precoAntigo:0,disponivel:true}]} */
+};
+const P=(id,cat,nome,preco,de,desc,ok=true)=>({id,cat,nome,preco,precoAntigo:de,desc,disponivel:ok});
+LOJA.produtos=[
+ P("skb","STEAM","STEAM KEY BLACK ALEATÓRIA",7.90,9.99,"Key surpresa da Steam."),
+ P("skr","STEAM","STEAM KEY RUBY ALEATÓRIA",4.90,7.90,"Key surpresa da Steam.",false),
+ P("ska","STEAM","STEAM KEY ALEATÓRIA",1.50,1.99,"Key surpresa da Steam."),
+ P("dec","DISCORD","DECORAÇÃO DISCORD (FAKE)",4.99,5.99,"Decoração digital fake para o perfil."),
+ P("pia","OFERTAS R$ 4,99","PACK DE IA'S",4.99,0,"Lista de links de 25 ferramentas de IA. Não inclui assinaturas premium."),
+ P("pds","OFERTAS R$ 4,99","PACK DE DESIGNER",4.99,5.99,"Pack digital de recursos criativos."),
+ P("ppr","OFERTAS R$ 4,99","PACK DE PROMPTS PARA IA",4.99,5.99,"200 prompts personalizáveis em PDF.")
 ];
-const categories=[
-{id:'streaming',name:'📺 SÓ AS BRABAS — STREAMING',icon:'📺'},
-{id:'premium',name:'💎 ACESSO VIP — ASSINATURAS PREMIUM',icon:'💎'},
-{id:'freefire',name:'🔥 PATRÃO DO FF — FREE FIRE',icon:'🔥'},
-{id:'roblox',name:'🎮 IMPÉRIO ROBLOX',icon:'🎮'},
-{id:'discordcat',name:'💬 CENTRAL DA TROPA — DISCORD',icon:'💬'},
-{id:'social',name:'📱 FAMA NA PISTA — REDES SOCIAIS',icon:'📱'},
-{id:'digital',name:'💻 MERCADORIA DIGITAL',icon:'💻'},
-{id:'gamescat',name:'🎮 GAMES',icon:'🎮'},
-{id:'orgs',name:'🏪 ORGS OU LOJAS PRONTAS PARA DISCORD',icon:'🏪'}
-];
-let cart=[];
-const money=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-function renderCatalog(){const root=document.getElementById('catalog-sections'),q=document.getElementById('busca').value.trim().toLowerCase();root.innerHTML='';categories.forEach(cat=>{const list=products.filter(p=>p.category===cat.id&&(!q||`${p.name} ${p.description}`.toLowerCase().includes(q)));if(q&&!list.length)return;const section=document.createElement('section');section.className='cat-section reveal';section.id=cat.id;const h=document.createElement('h2');h.textContent=cat.name;const grid=document.createElement('div');grid.className='grid';if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent='Nenhum produto encontrado.';grid.append(e)}list.forEach(p=>{const card=document.createElement('article');card.className='card reveal';const visual=document.createElement('div');visual.className='visual';visual.textContent=p.icon||cat.icon;const info=document.createElement('div');info.className='info';const title=document.createElement('h3');title.textContent=p.name;const line=document.createElement('div');line.className='price-line';const price=document.createElement('div');price.className='price';price.textContent=money(p.price);line.append(price);const desc=document.createElement('p');desc.className='desc';desc.textContent=p.description;const btn=document.createElement('button');btn.className='product-btn';btn.textContent=p.stock>0?'Adicionar à sacola':'Sem estoque';btn.disabled=p.stock<=0;btn.onclick=()=>addToCart(p.id);info.append(title,line,desc,btn);card.append(visual,info);grid.append(card)});section.append(h,grid);root.append(section)});observe()}
-function jump(id,b){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(id==='todos')document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});else document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
-function addToCart(id){const p=products.find(x=>x.id===id);if(!p||!(p.stock===null||p.stock>0))return;cart.push(p);updateCart();document.getElementById('payment-method').value='';showPayment();toggleCart(true)}function removeFromCart(i){cart.splice(i,1);updateCart()}
-function updateCart(){document.getElementById('cart-count').textContent=cart.length;const box=document.getElementById('cart-items');box.innerHTML='';if(!cart.length)box.innerHTML='<p style="color:#929bad">Sua sacola está vazia.</p>';cart.forEach((p,i)=>{const row=document.createElement('div');row.className='cart-item';const d=document.createElement('div');const s=document.createElement('strong');s.textContent=p.name;const price=document.createElement('div');price.style.color='#d8ad55';price.textContent=money(p.price);d.append(s,price);const r=document.createElement('button');r.className='remove';r.textContent='Remover';r.onclick=()=>removeFromCart(i);row.append(d,r);box.append(row)});document.getElementById('cart-total').textContent=money(cart.reduce((sum,p)=>sum+p.price,0))}
-function showPayment(){const method=document.getElementById('payment-method').value;document.getElementById('pix-box').classList.toggle('show',method==='pix')}function copyPix(){const key=document.getElementById('pix-key').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(key).then(()=>alert('Chave Pix copiada!')).catch(()=>alert('Não foi possível copiar automaticamente.')) ;else alert('Chave Pix: '+key)}function continueCheckout(){if(!cart.length){alert('Adicione pelo menos um produto à sacola.');return}const method=document.getElementById('payment-method').value;if(!method){alert('Escolha uma forma de pagamento.');return}if(method==='discord'){window.open('https://discord.gg/NSSfXpABr','_blank','noopener,noreferrer');return}if(method==='pix'){document.getElementById('pix-box').classList.add('show');document.getElementById('pix-box').scrollIntoView({behavior:'smooth',block:'nearest'})}}
-function toggleCart(force){const p=document.getElementById('cart-panel');if(force===true)p.classList.add('open');else p.classList.toggle('open')}function copyCoupon(){const c=document.getElementById('coupon-code').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(c).then(()=>alert('Cupom copiado!')).catch(()=>alert('Cupom: '+c));else alert('Cupom: '+c)}
-let observer;function observe(){if(!('IntersectionObserver'in window)){document.querySelectorAll('.reveal').forEach(x=>x.classList.add('visible'));return}if(observer)observer.disconnect();observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal:not(.visible)').forEach(x=>observer.observe(x))}renderCatalog();updateCart();observe();
-const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');let rockets=[],particles=[],last=0;function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*d);canvas.height=Math.round(innerHeight*d);ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);resize();function launch(){if(rockets.length>4||particles.length>260)return;rockets.push({x:Math.random()*innerWidth,y:innerHeight+5,target:innerHeight*(.15+Math.random()*.4),speed:4+Math.random()*2,h:Math.random()<.5?0:42})}function burst(x,y,h){for(let i=0,n=36;i<n;i++){const a=Math.PI*2*i/n,s=1+Math.random()*3;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65,max:75,h})}}function animate(t){requestAnimationFrame(animate);ctx.clearRect(0,0,innerWidth,innerHeight);if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(t-last>1900){launch();last=t}for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y-=r.speed;ctx.beginPath();ctx.arc(r.x,r.y,2,0,7);ctx.fillStyle=`hsl(${r.h},100%,70%)`;ctx.fill();if(r.y<=r.target){burst(r.x,r.y,r.h);rockets.splice(i,1)}}for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;ctx.beginPath();ctx.arc(p.x,p.y,1.7,0,7);ctx.fillStyle=`hsla(${p.h},100%,65%,${Math.max(0,p.life/p.max)})`;ctx.fill();if(p.life<=0)particles.splice(i,1)}}requestAnimationFrame(animate);
+const CATS=["STREAMINGS","STEAM","MÉTODOS","PAINELS","FORNECEDORES","DISCORD","TUDO POR R$ 1,00","OFERTAS R$ 4,99"];
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cart=get("t7cart",[]),user=get("t7user",{nome:"",discord:""}),cat="";
+function toast(m){const t=$("#toast");(($("#dlg").open)?$("#dlg"):document.body).append(t);t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",2500)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast("Copiado")}catch(e){toast("Selecione o texto e copie manualmente")}}
+function open(h){$("#dc").innerHTML=h;if(!$("#dlg").open)$("#dlg").showModal()}
+const opts=p=>p.opcoes?.length?p.opcoes:[p];
+const price=o=>`${o.precoAntigo>o.preco?`<s>${brl(o.precoAntigo)}</s> <span class="tag">-${Math.round(100-o.preco/o.precoAntigo*100)}%</span> `:""}<span class="price">${brl(o.preco)}</span>`;
+function render(){
+ const q=$("#q2").value.trim().toLowerCase();
+ $("#cats").innerHTML=`<a href="#loja" data-c="" class="${cat?"":"on"}">Ver todas</a>`+CATS.map(c=>`<a href="#loja" data-c="${c}" class="${cat==c?"on":""}">${c}</a>`).join("");
+ $("#list").innerHTML=CATS.filter(c=>!cat||c==cat).map(c=>{
+  const l=LOJA.produtos.filter(p=>p.cat==c&&p.nome.toLowerCase().includes(q));
+  if(q&&!l.length)return"";
+  return`<div class="group"><h3>${c}</h3>${l.length?`<div class="grid">${l.map(p=>{const on=opts(p).filter(o=>o.disponivel!==false),min=(on.length?on:opts(p)).reduce((a,b)=>b.preco<a.preco?b:a);
+   return`<article class="card">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy">`:`<div class="art">${on.length?"":'<span class="out">ESGOTADO</span>'}<strong>${esc(p.nome)}</strong><small>TROPA DO 7</small></div>`}<div class="body"><b>${esc(p.nome)}</b><div class="pr"><div>${price(min)}${p.opcoes?.length?"+":""}<small>À vista no Pix</small></div><i class="pixi"></i></div><button class="b" data-a="${p.opcoes?.length?"pick":"view"}" data-id="${esc(p.id)}" ${on.length?"":"disabled"}>${on.length?(p.opcoes?.length?"Escolher opção":"Ver produto"):"Esgotado"}</button></div></article>`}).join("")}</div>`:`<p class="empty">Produtos em breve.</p>`}</div>`}).join("")||`<p class="empty">Nada encontrado. Tente outro nome.</p>`;
+}
+const find=(id,i)=>{const p=LOJA.produtos.find(p=>p.id==id),o=p&&opts(p)[i];return o&&o.disponivel!==false?{p,o,nome:p.nome+(p.opcoes?.length?" – "+o.nome:"")}:null};
+function save(){cart=cart.filter(c=>find(c.id,c.i));put("t7cart",cart);$$(".n").forEach(e=>e.textContent=cart.reduce((s,c)=>s+c.q,0))}
+function add(id,i){const c=cart.find(c=>c.id==id&&c.i==i);c?c.q++:cart.push({id,i,q:1});save();toast("Adicionado ao carrinho")}
+let applied=false;
+function total(){const s=cart.reduce((t,c)=>t+Math.round(find(c.id,c.i).o.preco*100)*c.q,0),d=applied?Math.round(s*LOJA.cupom.desconto/100):0;return{d:d/100,t:(s-d)/100}}
+function showCart(){
+ if(!cart.length)return open(`<h2>Carrinho</h2><p>Seu carrinho está vazio.</p><button class="b" data-a="shop">Ver produtos</button>`);
+ const v=total();
+ open(`<h2>Carrinho</h2>${cart.map((c,k)=>`<div class="row"><div>${esc(find(c.id,c.i).nome)}<br>${brl(find(c.id,c.i).o.preco)}</div><div style="white-space:nowrap"><button class="b o" data-a="qty" data-k="${k}" data-d="-1" aria-label="Diminuir">−</button> ${c.q} <button class="b o" data-a="qty" data-k="${k}" data-d="1" aria-label="Aumentar">+</button> <button class="b" data-a="del" data-k="${k}">Remover</button></div></div>`).join("")}
+ ${LOJA.cupom.codigo?`<div class="row"><input id="cp" placeholder="Cupom" aria-label="Cupom"><button class="b o" data-a="apply">Aplicar</button></div>`:""}${v.d?`<p>Desconto: ${brl(v.d)}</p>`:""}<p class="price">Total: ${brl(v.t)}</p><button class="b" data-a="checkout">Finalizar pedido</button>`);
+}
+function checkout(){
+ open(`<h2>Finalizar pedido</h2><p class="price">${brl(total().t)}</p><form id="of"><input name="nome" required placeholder="Seu nome" aria-label="Seu nome" value="${esc(user.nome)}"><input name="discord" required placeholder="Seu usuário do Discord" aria-label="Usuário do Discord" value="${esc(user.discord)}"><label><input type="radio" name="pay" id="pixr" required style="width:auto"> Pix</label><div id="pixbox" class="stack" hidden>${LOJA.pix?`<b style="word-break:break-all;user-select:all">${esc(LOJA.pix)}</b>${LOJA.recebedor?`<span>Recebedor: ${esc(LOJA.recebedor)}</span>`:""}<button type="button" class="b o" data-a="pix">Copiar chave Pix</button><ol><li>Copie a chave e abra o app do seu banco.</li><li>Pague o valor exato e confira o recebedor.</li><li>Gere o pedido e envie no Discord com o comprovante.</li></ol>`:`<p class="empty">Chave Pix ainda não cadastrada. Fale com o suporte antes de pagar.</p>`}</div><button class="b" ${LOJA.pix?"":"disabled"}>Gerar pedido</button></form>`);
+}
+function login(){open(`<h2>Entrar</h2><p>Salve seus dados neste aparelho para comprar mais rápido.</p><form id="lf"><input name="nome" required placeholder="Seu nome" aria-label="Seu nome" value="${esc(user.nome)}"><input name="discord" required placeholder="Usuário do Discord" aria-label="Usuário do Discord" value="${esc(user.discord)}"><button class="b">Salvar</button></form>`)}
+function reviews(){const l=[...get("t7revs",[]),...LOJA.avaliacoes];const m=l.length?(l.reduce((s,r)=>s+r.nota,0)/l.length).toFixed(1).replace(".",","):"";$("#media").innerHTML=m?`<span class="avg">${m}/5</span><br><small>${l.length} ${l.length>1?"avaliações":"avaliação"}</small>`:"";$("#nota").textContent=m?`★ ${m}/5`:"★ Avaliações";$("#revs").innerHTML=l.map(r=>`<article class="card"><span style="color:var(--gold)">${"★".repeat(r.nota)}${"☆".repeat(5-r.nota)}</span><p>${esc(r.texto)}</p><small>${esc(r.nome)}, ${esc(r.data)}</small></article>`).join("")||`<p class="empty">Ainda não há avaliações. Seja o primeiro a avaliar.</p>`}
+document.addEventListener("click",e=>{
+ const c=e.target.closest("[data-c]");if(c){cat=c.dataset.c;render();return}
+ const b=e.target.closest("[data-a]");if(!b)return;const{a,id,k,d,i}=b.dataset;
+ if(a=="cart"){e.preventDefault();showCart()}
+ if(a=="close")$("#dlg").close();
+ if(a=="shop"){$("#dlg").close();$("#loja").scrollIntoView()}
+ if(a=="search"){$("#q2").hidden=false;$("#loja").scrollIntoView();$("#q2").focus()}
+ if(a=="add")add(id,0);
+ if(a=="view"){const p=LOJA.produtos.find(p=>p.id==id);open(`<h2>${esc(p.nome)}</h2><p>${esc(p.desc||"")}</p><div>${price(p)}</div><button class="b" data-a="add" data-id="${esc(id)}">Adicionar ao carrinho</button>`)}
+ if(a=="coupon-info")toast("Feliz Ano-Novo, Tropa!");
+ if(a=="pick"){const p=LOJA.produtos.find(p=>p.id==id);open(`<h2>${esc(p.nome)}</h2>${p.opcoes.map((o,n)=>`<div class="row"><div>${esc(o.nome)}<br>${price(o)}</div><button class="b" data-a="opt" data-id="${esc(id)}" data-i="${n}" ${o.disponivel===false?"disabled":""}>${o.disponivel===false?"Esgotado":"Adicionar"}</button></div>`).join("")}`)}
+ if(a=="opt")add(id,+i);
+ if(a=="qty"){cart[k].q=Math.max(1,cart[k].q+ +d);save();showCart()}
+ if(a=="del"){cart.splice(k,1);save();showCart()}
+ if(a=="apply"){applied=$("#cp").value.trim().toUpperCase()==LOJA.cupom.codigo.toUpperCase();showCart();toast(applied?"Cupom aplicado":"Cupom inválido")}
+ if(a=="checkout")checkout();
+ if(a=="pix")copy(LOJA.pix);
+ if(a=="coupon")copy(LOJA.cupom.codigo);
+ if(a=="order")copy($("#ot").value);
+ if(a=="login")login();
+ if(a=="terms")open(`<h2>Termos da loja</h2><p>Confira o produto, a opção e o valor antes de pagar.</p><p>Prazos de entrega, garantia e reembolso devem ser confirmados no <a href="${LOJA.discord}" target="_blank" rel="noopener">Discord</a> antes da compra.</p><p>Os dados de identificação e o carrinho ficam salvos apenas no seu navegador.</p>`);
+});
+document.addEventListener("change",e=>{if(e.target.id=="pixr")$("#pixbox").hidden=false});
+document.addEventListener("submit",e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+ if(e.target.id=="lf"){user=f;put("t7user",user);$("#dlg").close();toast("Dados salvos")}
+ if(e.target.id=="of"){user={nome:f.nome,discord:f.discord};put("t7user",user);
+  const t=`Pedido T7-${Date.now().toString(36).toUpperCase()}\nCliente: ${f.nome} (${f.discord})\n${cart.map(c=>`${c.q}x ${find(c.id,c.i).nome}`).join("\n")}\nTotal: ${brl(total().t)} (Pix)`;
+  open(`<h2>Pedido gerado</h2><p>Copie o resumo e envie no Discord com o comprovante. O pedido só é confirmado pela equipe.</p><textarea id="ot" rows="8" readonly aria-label="Resumo do pedido">${esc(t)}</textarea><button class="b o" data-a="order">Copiar pedido</button><a class="b" href="${LOJA.discord}" target="_blank" rel="noopener">Abrir Discord</a>`)}
+ if(e.target.id=="rf"){const r={...f,nota:+f.nota,data:new Date().toLocaleDateString("pt-BR")};put("t7revs",[r,...get("t7revs",[])]);reviews();e.target.reset();copy(`Avaliação ${r.nota}/5 de ${r.nome} (${r.data}): ${r.texto}`)}
+});
+$("#q2").oninput=render;
+$$(".dc").forEach(a=>{a.href=LOJA.discord;a.target="_blank";a.rel="noopener"});
+if(LOJA.banner)$("#banner").style.backgroundImage=`linear-gradient(90deg,#000c 35%,#0003),url("${LOJA.banner}")`;
+$("#coupon").innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4z"/></svg><div>Cupom de Ano-Novo<b>${esc(LOJA.cupom.codigo||"Em breve")}</b></div><button class="b o" data-a="coupon" ${LOJA.cupom.codigo?"":"disabled"}>Copiar</button>`;
+let before=Date.now()<Date.parse("2027-01-01T00:00:00-03:00");
+function tick(){const s=Math.floor((Date.parse("2027-01-01T00:00:00-03:00")-Date.now())/1000);
+ if(s>0)$("#cd").textContent=`${s/86400|0}d ${s%86400/3600|0}h ${s%3600/60|0}m`;
+ else{$("#cd").textContent="Feliz 2027!";if(before){before=false;open(`<h2>Feliz 2027!</h2><p>A TROPA DO 7 deseja um ano de saúde e conquistas.</p>`)}}}
+tick();setInterval(tick,1000);save();render();reviews();
 </script></body></html>
