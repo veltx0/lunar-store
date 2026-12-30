@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8">
@@ -107,14 +108,12 @@ h1{margin:0;font:700 clamp(2rem,8vw,3.2rem)/1.08 Barlow,Arial;max-width:14ch;tex
 /* ===== EDITE AQUI ===== */
 const LOJA={
  discord:"https://discord.gg/NSSfXpABr",
- banner:"",               // endereço ou data: URI do banner
- pix:"",                  // chave Pix
- recebedor:"",            // nome que aparece no Pix
- cupom:{codigo:"",desconto:0}, // desconto em %
- avaliacoes:[],           // {nome,nota,texto,data}
+ banner:"Banner urbano dourado_ Tropa do 7.png",
+ pix:"5eef82c8-5013-4011-ad93-53c5341ab379",
+ recebedor:"Enrique alves Da Silva",
+ cupom:{codigo:"",desconto:0},
+ avaliacoes:[],
  produtos:[]
- /* formato: {id:"x",cat:"STEAM",nome:"...",img:"",preco:0,precoAntigo:0,disponivel:true,
-    opcoes:[{nome:"...",preco:0,precoAntigo:0,disponivel:true}]} */
 };
 const P=(id,cat,nome,preco,de,desc,ok=true)=>({id,cat,nome,preco,precoAntigo:de,desc,disponivel:ok});
 LOJA.produtos=[
@@ -200,6 +199,7 @@ $("#coupon").innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 
 let before=Date.now()<Date.parse("2027-01-01T00:00:00-03:00");
 function tick(){const s=Math.floor((Date.parse("2027-01-01T00:00:00-03:00")-Date.now())/1000);
  if(s>0)$("#cd").textContent=`${s/86400|0}d ${s%86400/3600|0}h ${s%3600/60|0}m`;
- else{$("#cd").textContent="Feliz 2027!";if(before){before=false;open(`<h2>Feliz 2027!</h2><p>A TROPA DO 7 deseja um ano de saúde e conquistas.</p>`)}}}
+ else{$("#cd").textContent="Feliz 2027!";if(before){before=false;open(`<h2>Feliz 2027!</h2><p>A TROPA DO 7 deseja um ano de saúde e conquistas.</p>`)}}
+}
 tick();setInterval(tick,1000);save();render();reviews();
 </script></body></html>
