@@ -1,196 +1,36 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070910">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070910">
 <title>LUNAR STORE | Feliz 2027</title>
 <style>
-:root{--bg:#070910;--panel:#101522;--blue:#168bff;--cyan:#48c5ff;--white:#f4f7ff;--muted:#929bad;--border:rgba(80,160,255,.18)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh;overflow-x:hidden}
-#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-header,main,footer{position:relative;z-index:1}
-header{min-height:76px;padding:15px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;background:rgba(7,9,16,.88);border-bottom:1px solid var(--border);backdrop-filter:blur(15px);position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:17px;text-decoration:none;flex-wrap:wrap}
-.logo{color:white;font-size:23px;font-weight:900;letter-spacing:1px}.logo span{color:var(--blue)}
-.new-year{color:#75caff;font-size:12px;font-weight:900;letter-spacing:1.5px;border:1px solid rgba(60,160,255,.45);border-radius:7px;padding:8px 11px;background:rgba(20,120,255,.10);box-shadow:0 0 15px rgba(20,130,255,.12)}
-nav{display:flex;align-items:center;gap:25px}nav a{color:#c2c9d8;text-decoration:none;font-size:14px;transition:.2s}nav a:hover{color:var(--cyan)}
-.cart-button,.primary-button{border:0;border-radius:8px;background:linear-gradient(135deg,#0878ed,#19a9ff);color:white;font-weight:bold;padding:12px 17px;cursor:pointer;box-shadow:0 0 20px rgba(0,130,255,.18)}
-.cart-button:hover,.primary-button:hover{filter:brightness(1.15)}
-main{min-height:75vh}
-.hero{min-height:390px;padding:85px 8%;display:flex;align-items:center;background:radial-gradient(ellipse at 75% 40%,rgba(0,112,255,.17),transparent 48%),linear-gradient(110deg,rgba(7,9,16,.98),rgba(8,18,36,.86));border-bottom:1px solid var(--border)}
-.hero-content{max-width:700px}.hero-tag{display:inline-block;color:#65c5ff;font-size:12px;letter-spacing:2px;font-weight:bold;margin-bottom:18px}
-.hero h1{font-size:clamp(34px,6vw,62px);line-height:1.08;font-weight:900;margin-bottom:20px}.hero h1 span{color:var(--blue);text-shadow:0 0 25px rgba(0,130,255,.3)}
-.hero p{color:#aab4c8;line-height:1.7;font-size:15px;max-width:520px;margin-bottom:27px}
-.section{padding:55px 6%}.section-heading{margin-bottom:28px}.section-heading h2{font-size:27px;margin-bottom:8px}.section-heading p{color:var(--muted);font-size:14px}
-.shop-layout{display:grid;grid-template-columns:190px 1fr;gap:25px}
-.sidebar{background:rgba(16,21,34,.85);border:1px solid var(--border);border-radius:12px;padding:20px;height:max-content}
-.sidebar h3{font-size:14px;margin-bottom:16px}
-.category{display:block;width:100%;text-align:left;border:0;background:transparent;color:#aeb8ca;padding:11px 10px;border-radius:7px;cursor:pointer;margin-bottom:5px}
-.category:hover,.category.active{color:white;background:rgba(20,130,255,.16)}
-.catalog-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-.search{width:100%;max-width:330px;padding:13px 15px;border:1px solid var(--border);border-radius:8px;outline:none;background:#101522;color:white}
-.search:focus{border-color:var(--blue)}
-.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.product{background:linear-gradient(145deg,#121a2a,#0d111c);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:.25s}
-.product:hover{transform:translateY(-4px);border-color:rgba(30,150,255,.6);box-shadow:0 10px 30px rgba(0,100,255,.10)}
-.product-art{height:145px;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle at center,rgba(0,125,255,.23),transparent 65%),#0c1423;border-bottom:1px solid var(--border)}
-.product-info{padding:17px}.product-info h3{font-size:16px;margin-bottom:9px}
-.product-info p{color:var(--muted);font-size:12px;line-height:1.5;min-height:36px;margin-bottom:12px}
-.price{color:#68c5ff;font-size:19px;font-weight:900;margin-bottom:10px}
-.stock{font-size:11px;color:#9eabc0;margin-bottom:12px}.stock.available{color:#70d9a0}.stock.unavailable{color:#ff9292}
-.add-button{width:100%;border:1px solid rgba(50,150,255,.4);background:rgba(20,120,255,.13);color:#8ed2ff;padding:11px;border-radius:7px;font-weight:bold;cursor:pointer}
-.add-button:hover{background:#0878ed;color:white}.add-button:disabled{opacity:.45;cursor:not-allowed;background:#252b38;color:#a0a8b7;border-color:#343b49}
-.empty{grid-column:1/-1;padding:35px;text-align:center;color:var(--muted)}
-.support{margin:15px 6% 65px;padding:35px;text-align:center;border:1px solid var(--border);border-radius:13px;background:linear-gradient(120deg,#10192b,#0c111d)}
-.support h2{margin-bottom:12px}.support p{color:var(--muted);margin-bottom:20px;font-size:14px}
-footer{padding:25px 6%;text-align:center;border-top:1px solid var(--border);color:#778398;font-size:12px;background:#080b13}
-.cart-panel{display:none;position:fixed;z-index:20;top:0;right:0;height:100dvh;width:min(390px,100vw);background:#0e1421;border-left:1px solid var(--border);padding:25px;box-shadow:-15px 0 50px rgba(0,0,0,.45);overflow-y:auto}
-.cart-panel.open{display:block}.cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.close-cart{color:white;border:0;background:transparent;font-size:26px;cursor:pointer}
-.cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);font-size:13px}
-.remove{color:#ff7070;background:none;border:0;cursor:pointer}.cart-total{margin-top:25px;font-size:20px;font-weight:bold}
-.checkout-note{margin-top:17px;color:var(--muted);font-size:12px;line-height:1.6}
-@media(max-width:950px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-layout{grid-template-columns:160px 1fr}}
-@media(max-width:650px){
-header{padding:13px 4%;flex-wrap:wrap}.brand{gap:9px}.logo{font-size:19px}.new-year{font-size:10px;padding:6px 8px}
-nav{order:3;width:100%;justify-content:center;gap:20px}nav a{font-size:12px}.cart-button{padding:10px 12px}
-.hero{min-height:350px;padding:65px 6%}.section{padding:40px 4%}.shop-layout{display:block}
-.sidebar{display:flex;align-items:center;gap:5px;overflow-x:auto;margin-bottom:20px;padding:10px}
-.sidebar h3{display:none}.category{white-space:nowrap;width:auto;margin:0;padding:10px}
-.catalog-top{display:block}.search{max-width:none;margin-bottom:15px}
-.products{gap:10px}.product-art{height:110px;font-size:38px}.product-info{padding:12px}
-.product-info h3{font-size:14px}.product-info p{font-size:11px}.price{font-size:16px}
-.support{margin-left:4%;margin-right:4%}
-}
-@media(max-width:360px){.products{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-</style>
-</head>
-<body>
-<canvas id="fireworks"></canvas>
-<header>
-  <a class="brand" href="#"><span class="logo">LUNAR <span>STORE</span></span><span class="new-year">FELIZ 2027 ✨</span></a>
-  <nav><a href="#">Início</a><a href="#catalogo">Catálogo</a><a href="#suporte">Suporte</a></nav>
-  <button class="cart-button" onclick="toggleCart()">🛒 Carrinho (<span id="cart-count">0</span>)</button>
-</header>
-<main>
-<section class="hero"><div class="hero-content">
-  <span class="hero-tag">✦ UM NOVO ANO, NOVAS POSSIBILIDADES ✦</span>
-  <h1>O UNIVERSO DIGITAL ESTÁ NA <span>LUNAR.</span></h1>
-  <p>Bem-vindo à LUNAR STORE. Explore nossos produtos digitais, encontre novidades e comece 2027 com novas possibilidades.</p>
-  <a href="#catalogo"><button class="primary-button">EXPLORAR CATÁLOGO →</button></a>
-</div></section>
-<section class="section" id="catalogo">
-  <div class="section-heading"><h2>Nosso catálogo</h2><p>Explore os produtos disponíveis na LUNAR STORE.</p></div>
-  <div class="shop-layout">
-    <aside class="sidebar"><h3>CATEGORIAS</h3>
-      <button class="category active" onclick="filterCategory('Todos',this)">Todos</button>
-      <button class="category" onclick="filterCategory('Discord',this)">Discord</button>
-      <button class="category" onclick="filterCategory('Promoção',this)">Promoção</button>
-      <button class="category" onclick="filterCategory('Streaming',this)">Streaming</button>
-      <button class="category" onclick="filterCategory('Design',this)">Design</button>
-    </aside>
-    <div><div class="catalog-top"><input class="search" id="search" type="search" placeholder="🔎 Pesquisar produtos..." oninput="renderProducts()"></div>
-      <div class="products" id="products"></div>
-    </div>
-  </div>
-</section>
-<section class="support" id="suporte"><h2>Precisa de ajuda?</h2><p>Entre em contato com nossa equipe pelo servidor oficial do Discord.</p>
-<a href="https://discord.gg/NSSfXpABr" target="_blank" rel="noopener noreferrer"><button class="primary-button">ACESSAR SUPORTE NO DISCORD ↗</button></a>
-</section>
-</main>
+:root{--bg:#070910;--panel:#101522;--blue:#168bff;--cyan:#48c5ff;--white:#f4f7ff;--muted:#929bad;--border:rgba(80,160,255,.2)}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:var(--bg);color:var(--white);font-family:Arial,sans-serif;padding-bottom:75px;overflow-x:hidden}#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}header,main,footer{position:relative;z-index:1}header{height:76px;padding:10px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#070910ed;border-bottom:1px solid var(--border);backdrop-filter:blur(15px);position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:10px;color:white;text-decoration:none}.mark{width:39px;height:39px;border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;color:var(--cyan);background:#10213b;font-size:20px}.logo{font-weight:900;font-size:20px}.logo span{color:var(--blue)}.verified{color:var(--cyan)}.year{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:2px;background:#102b4c;padding:5px 13px;border-radius:0 0 9px 9px;white-space:nowrap}.actions{display:flex;gap:8px}.icon{width:42px;height:42px;border:1px solid var(--border);border-radius:12px;background:#0c1220;color:white;font-size:19px;cursor:pointer}.icon.cart{background:#10315b}main{max-width:1200px;margin:auto}.hero{margin:17px 16px 10px;padding:28px;min-height:240px;border:1px solid var(--border);border-radius:17px;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 45%,#168bff44,transparent 45%),linear-gradient(110deg,#0c1425,#101f3a 60%,#080d19)}.hero-content{max-width:560px}.tag{display:inline-block;padding:7px 12px;border:1px solid var(--border);border-radius:20px;background:#168bff1c;color:#b8e2ff;font-size:11px;margin-bottom:14px}.hero h1{font-size:clamp(31px,5vw,49px);line-height:1.07;margin-bottom:13px;letter-spacing:-1px}.hero h1 span{color:var(--cyan)}.hero p{color:#b5c2d7;line-height:1.6;font-size:14px;margin-bottom:18px}.primary{border:0;border-radius:10px;background:linear-gradient(135deg,#075bb7,#168bff);color:white;padding:13px 20px;font-weight:800;cursor:pointer}.coupon,.trust{margin:10px 16px;border:1px solid var(--border);border-radius:13px;background:#101522d9}.coupon{display:flex;align-items:center;justify-content:space-between;padding:13px 16px}.coupon small{display:block;color:var(--muted);margin-bottom:4px}.coupon strong{letter-spacing:1px}.copy{background:#142b4b;color:#d9efff;border:1px solid var(--border);padding:10px 13px;border-radius:9px;font-weight:bold}.trust{display:grid;grid-template-columns:repeat(3,1fr);overflow:hidden;margin-bottom:25px}.trust div{text-align:center;padding:15px 5px;font-size:13px;font-weight:bold}.trust div+div{border-left:1px solid var(--border)}.trust span{color:var(--cyan);margin-right:5px}.section{padding:10px 16px 22px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.head h2{font-size:23px}.search{width:125px;max-width:45%;padding:10px;border:1px solid var(--border);border-radius:9px;background:#0d1321;color:white}.rail{display:flex;gap:9px;overflow-x:auto;padding:2px 0 13px;scrollbar-width:none}.chip{white-space:nowrap;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#0d1321;color:#c7d5e9;font-weight:bold;font-size:12px;cursor:pointer}.chip.active,.chip:hover{background:#12345d;border-color:var(--blue);color:white}.cat-section{padding:8px 16px 22px;scroll-margin-top:90px}.cat-section h2{font-size:20px;margin-bottom:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,#10192a,#0b0f1b);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:.25s}.card:hover{transform:translateY(-4px);border-color:#48c5ff88;box-shadow:0 10px 28px #0064ff1a}.visual{height:135px;display:grid;place-items:center;background:radial-gradient(circle,#168bff38,transparent 60%),linear-gradient(135deg,#0c1730,#080d19);border-bottom:1px solid var(--border);font-size:45px;color:#9edaff}.info{padding:13px}.info h3{font-size:14px;line-height:1.35;min-height:36px;margin-bottom:10px}.old{font-size:11px;color:#778398;text-decoration:line-through;min-height:14px}.price-line{display:flex;justify-content:space-between;align-items:center;gap:5px}.price{font-size:22px;font-weight:900}.discount{font-size:10px;color:#75e1b1;border:1px solid #1faa704d;background:#1faa701a;padding:4px 6px;border-radius:6px}.pix{font-size:12px;color:var(--muted);margin:3px 0 12px}.desc{font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:12px;min-height:34px}.product-btn{width:100%;padding:12px;border:1px solid #168bff66;border-radius:9px;background:#0c4b98;color:white;font-weight:800;cursor:pointer}.product-btn:disabled{background:#151b29;border-color:#293347;color:#778398;cursor:not-allowed}.empty{grid-column:1/-1;padding:22px;border:1px dashed var(--border);border-radius:12px;color:var(--muted);text-align:center;font-size:13px}.reviews,.help{margin:8px 16px 25px;padding:18px;border:1px solid var(--border);border-radius:15px;background:#101522d9}.review-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.review-head h2{font-size:20px;margin-bottom:5px}.review-head p,.review-card p{font-size:12px;color:var(--muted)}.rating{text-align:right}.rating b{font-size:26px}.stars{color:#7dcaff;letter-spacing:2px}.review-card{padding:14px;border:1px solid var(--border);border-radius:11px}.review-card strong{font-size:14px}.review-card p{margin-top:8px}.steps{display:grid;gap:10px;margin:10px 16px 25px}.step,.faq details{border:1px solid var(--border);border-radius:12px;background:#101522d9}.step{display:flex;gap:13px;align-items:center;padding:15px}.step i{font-style:normal;color:var(--cyan);font-size:23px}.step strong{font-size:14px}.step p{font-size:12px;color:var(--muted);margin-top:4px}.help h3{font-size:17px;margin-bottom:7px}.help p{font-size:13px;color:var(--muted);margin-bottom:14px}.discord{display:block;text-align:center;padding:13px;border:1px solid var(--border);border-radius:10px;background:#123b6a;color:white;text-decoration:none;font-weight:bold}.faq{padding:0 16px 30px}.faq h2{font-size:23px;margin-bottom:15px}.faq details{margin-bottom:9px}.faq summary{padding:17px 15px;cursor:pointer;font-size:14px;font-weight:bold;list-style:none}.faq summary:before{content:'▸';color:var(--cyan);margin-right:10px}.faq details[open] summary:before{content:'▾'}.answer{padding:0 15px 15px 34px;color:var(--muted);font-size:13px;line-height:1.6}footer{padding:24px 16px;text-align:center;color:#778398;border-top:1px solid var(--border);font-size:12px;background:#080b13}.bottom{display:none}.cart-panel{display:none;position:fixed;z-index:30;right:0;top:0;height:100dvh;width:min(390px,100vw);padding:23px;background:#0e1421;border-left:1px solid var(--border);box-shadow:-15px 0 50px #0009;overflow:auto}.cart-panel.open{display:block}.cart-head{display:flex;justify-content:space-between;margin-bottom:22px}.close{border:0;background:none;color:white;font-size:27px}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);font-size:13px}.remove{background:none;border:0;color:#ff9292;cursor:pointer}.total{margin-top:22px;font-size:20px;font-weight:bold}.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:14px}.reveal{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease}.reveal.visible{opacity:1;transform:none}
+@media(min-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.visual{height:165px}}
+@media(max-width:600px){header{height:72px;padding:12px 4%}.logo{font-size:18px}.mark{width:36px;height:36px}.icon{width:38px;height:38px}.hero{margin:13px 12px 9px;padding:22px 18px;min-height:225px}.hero h1{font-size:34px}.coupon,.trust,.reviews,.help{margin-left:12px;margin-right:12px}.section,.faq{padding-left:12px;padding-right:12px}.cat-section{padding-left:12px;padding-right:12px}.grid{gap:10px}.visual{height:105px;font-size:36px}.info{padding:10px}.info h3{font-size:13px}.price{font-size:20px}.desc{font-size:11px}.steps{margin-left:12px;margin-right:12px}.bottom{position:fixed;bottom:0;left:0;right:0;height:68px;z-index:15;display:flex;justify-content:space-around;align-items:center;background:#070910f7;border-top:1px solid var(--border)}.bottom a,.bottom button{display:flex;flex-direction:column;align-items:center;gap:4px;color:#9ba9c0;text-decoration:none;background:none;border:0;font-size:10px}.bottom span{font-size:20px;color:var(--cyan)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head>
+<body><canvas id="fireworks"></canvas>
+<header><a class="brand" href="#inicio"><span class="mark">✦</span><span class="logo">LUNAR <span>STORE</span></span><span class="verified">✧</span></a><div class="year">✦ ANO-NOVO 2027 ✦</div><div class="actions"><button class="icon" aria-label="Buscar" onclick="document.getElementById('busca').focus();document.getElementById('catalogo').scrollIntoView()">⌕</button><button class="icon" aria-label="Conta" onclick="alert('Área de conta será adicionada depois.')">♙</button><button class="icon cart" onclick="toggleCart()">🛒 <span id="cart-count">0</span></button></div></header>
+<main id="inicio"><section class="hero reveal"><div class="hero-content"><span class="tag">✦ Réveillon 2027 · LUNAR STORE</span><h1>Seus produtos digitais <span>em um só lugar.</span></h1><p>Explore o catálogo da LUNAR STORE, confira os detalhes e encontre o que procura.</p><button class="primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver produtos ↘</button></div></section>
+<div class="coupon reveal"><div><small>Cupom de Ano-Novo</small><strong id="coupon-code">LUNAR2027</strong></div><button class="copy" onclick="copyCoupon()">▢ Copiar</button></div>
+<div class="trust reveal"><div><span>✦</span> Loja digital</div><div><span>◇</span> Entrega digital</div><div><span>♧</span> Suporte</div></div>
+<section class="section reveal" id="catalogo"><div class="head"><h2>Explore o catálogo</h2><input class="search" id="busca" type="search" placeholder="⌕ Buscar" oninput="renderCatalog()"></div><div class="rail"><button class="chip active" onclick="jump('todos',this)">✦ TODOS</button><button class="chip" onclick="jump('discord',this)">☏ DISCORD</button><button class="chip" onclick="jump('promocao',this)">◇ PROMOÇÃO</button><button class="chip" onclick="jump('streaming',this)">▷ STREAMING</button><button class="chip" onclick="jump('design',this)">▣ DESIGN</button></div></section><div id="catalog-sections"></div>
+<section class="reviews reveal"><div class="review-head"><div><h2>Avaliações da loja</h2><p>Opiniões dos clientes sobre nossos produtos</p></div><div class="rating"><b>—/5</b><div class="stars">★★★★★</div><p>Em breve</p></div></div><div class="review-card"><div class="stars">★★★★★</div><strong>Seja o primeiro a avaliar!</strong><p>As avaliações aparecerão aqui quando a loja começar a receber comentários.</p></div></section>
+<section class="steps reveal"><div class="step"><i>⌕</i><div><strong>Escolha seu produto</strong><p>Explore o catálogo</p></div></div><div class="step"><i>☷</i><div><strong>Confira os detalhes</strong><p>Veja condições e opções</p></div></div><div class="step"><i>🛒</i><div><strong>Finalize seu pedido</strong><p>Acompanhe as informações do pedido</p></div></div></section>
+<section class="help reveal" id="suporte"><h3>Precisa de ajuda para escolher?</h3><p>Tire suas dúvidas sobre os produtos e a entrega com nossa equipe.</p><a class="discord" href="https://discord.gg/NSSfXpABr" target="_blank" rel="noopener noreferrer">♧ Falar no Discord ↗</a></section>
+<section class="faq reveal"><h2>Perguntas frequentes</h2><details><summary>Como faço uma compra?</summary><div class="answer">Escolha um produto disponível, confira a descrição e adicione ao carrinho. O pagamento será ativado quando o checkout estiver configurado.</div></details><details><summary>Como recebo meu produto?</summary><div class="answer">A forma de entrega será informada na página de cada produto e confirmada no atendimento.</div></details><details><summary>Quais formas de pagamento estão disponíveis?</summary><div class="answer">As opções serão divulgadas quando a integração estiver pronta.</div></details><details><summary>Como tiro dúvidas antes de comprar?</summary><div class="answer">Entre no servidor oficial da LUNAR STORE pelo botão de suporte no Discord.</div></details><details><summary>Onde consulto as regras da loja?</summary><div class="answer">As regras e condições serão publicadas aqui antes da ativação das compras.</div></details></section></main>
 <footer>© 2027 LUNAR STORE — Todos os direitos reservados.</footer>
-<aside class="cart-panel" id="cart-panel">
-  <div class="cart-header"><h2>Seu carrinho</h2><button class="close-cart" onclick="toggleCart()">×</button></div>
-  <div id="cart-items"></div>
-  <div class="cart-total">Total: <span id="cart-total">R$ 0,00</span></div>
-  <p class="checkout-note">O carrinho é demonstrativo. O pagamento ainda não está integrado.</p>
-</aside>
+<nav class="bottom"><a href="#inicio"><span>⌂</span>Início</a><a href="#catalogo"><span>▦</span>Menu</a><a href="#catalogo" onclick="setTimeout(()=>document.getElementById('busca').focus(),250)"><span>⌕</span>Buscar</a><button onclick="toggleCart()"><span>▣</span>Sacola</button><a href="#suporte"><span>♧</span>Suporte</a></nav>
+<aside class="cart-panel" id="cart-panel"><div class="cart-head"><h2>Sua sacola</h2><button class="close" onclick="toggleCart()">×</button></div><div id="cart-items"></div><div class="total">Total: <span id="cart-total">R$ 0,00</span></div><p class="note">O carrinho é demonstrativo. O pagamento ainda não está integrado.</p></aside>
 <script>
-const products = [
-  {id:1,name:"Decoração de perfil Discord",category:"Discord",description:"Personalização visual de perfil com elementos gráficos e identidade própria.",price:1,stock:null,icon:"✨"},
-  {id:2,name:"Personalização de servidor Discord",category:"Discord",description:"Organização de canais, cargos, permissões e identidade visual em servidor autorizado.",price:1,stock:null,icon:"🛠️"},
-  {id:3,name:"Modelo de servidor — YouTuber",category:"Discord",description:"Estrutura inicial para comunidade de criadores de conteúdo.",price:1,stock:0,icon:"🎥"},
-  {id:4,name:"Modelo de servidor — Anime",category:"Discord",description:"Modelo temático para comunidade de anime e conversas.",price:1,stock:0,icon:"🌸"},
-  {id:5,name:"Modelo de servidor — Anime e mangá",category:"Discord",description:"Canais e categorias temáticas para fãs de anime e mangá.",price:1,stock:0,icon:"📚"},
-  {id:6,name:"Modelo de servidor — Programação",category:"Discord",description:"Estrutura para estudos, projetos e troca de conhecimento em programação.",price:1,stock:0,icon:"💻"},
-  {id:7,name:"Modelo de servidor — Estudos",category:"Discord",description:"Organização de salas para estudos, matérias e grupos de trabalho.",price:1,stock:0,icon:"📖"},
-  {id:8,name:"Modelo de servidor — Blox Fruits",category:"Discord",description:"Modelo temático para comunidade de jogadores de Blox Fruits.",price:1,stock:0,icon:"🏴‍☠️"},
-  {id:9,name:"Modelo de servidor — Fortnite",category:"Discord",description:"Estrutura para comunidade e partidas de Fortnite.",price:1,stock:0,icon:"🎮"},
-  {id:10,name:"Modelo de servidor — Free Fire",category:"Discord",description:"Modelo de comunidade para jogadores de Free Fire.",price:1,stock:0,icon:"🔥"},
-  {id:11,name:"Modelo de servidor — Games",category:"Discord",description:"Modelo geral para comunidades de jogos e jogadores.",price:1,stock:0,icon:"🕹️"},
-  {id:12,name:"Pack de Design",category:"Design",description:"Materiais e recursos criativos para projetos digitais.",price:19.90,stock:0,icon:"🎨"},
-  {id:13,name:"Pack de Templates",category:"Design",description:"Modelos editáveis para personalizar projetos e publicações.",price:14.90,stock:0,icon:"📦"},
-  {id:14,name:"Artes para redes sociais",category:"Design",description:"Criação de artes digitais para perfis e publicações.",price:20,stock:0,icon:"🖼️"},
-  {id:15,name:"Edição de vídeo",category:"Promoção",description:"Edição criativa de vídeos para conteúdos e divulgação.",price:30,stock:0,icon:"🎬"},
-  {id:16,name:"Pacote de divulgação",category:"Promoção",description:"Planejamento de peças gráficas para divulgar um projeto ou negócio.",price:15,stock:0,icon:"📣"},
-  {id:17,name:"Cartão-presente oficial — Streaming",category:"Streaming",description:"Consulte o suporte sobre disponibilidade de cartões-presente oficiais e revendedores autorizados. Não inclui contas compartilhadas.",price:0,stock:0,icon:"🎬"}
-];
-let selectedCategory="Todos";
-let cart=[];
-const money=value=>value.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-function renderProducts(){
- const container=document.getElementById("products");
- const search=document.getElementById("search").value.toLowerCase();
- const filtered=products.filter(p=>(selectedCategory==="Todos"||p.category===selectedCategory)&&
-   (p.name.toLowerCase().includes(search)||p.description.toLowerCase().includes(search)));
- container.innerHTML="";
- if(!filtered.length){container.innerHTML='<div class="empty">Nenhum produto encontrado.</div>';return;}
- filtered.forEach(product=>{
-  const available=product.stock===null||product.stock>0;
-  const stockText=product.stock===null?"Disponibilidade: sob demanda":product.stock>0?`Estoque: ${product.stock}`:"Indisponível no momento";
-  const card=document.createElement("article");card.className="product";
-  const art=document.createElement("div");art.className="product-art";art.textContent=product.icon;
-  const info=document.createElement("div");info.className="product-info";
-  const title=document.createElement("h3");title.textContent=product.name;
-  const desc=document.createElement("p");desc.textContent=product.description;
-  const price=document.createElement("div");price.className="price";price.textContent=product.price>0?money(product.price):"Consulte o suporte";
-  const stock=document.createElement("div");stock.className="stock "+(available?"available":"unavailable");stock.textContent=stockText;
-  const btn=document.createElement("button");btn.className="add-button";btn.textContent=available?"ADICIONAR AO CARRINHO":"INDISPONÍVEL";btn.disabled=!available;
-  btn.addEventListener("click",()=>addToCart(product.id));
-  info.append(title,desc,price,stock,btn);card.append(art,info);container.appendChild(card);
- });
-}
-function filterCategory(category,button){
- selectedCategory=category;document.querySelectorAll(".category").forEach(item=>item.classList.remove("active"));
- button.classList.add("active");renderProducts();
-}
-function addToCart(id){const p=products.find(item=>item.id===id);if(!p||!(p.stock===null||p.stock>0))return;cart.push(p);updateCart();}
-function removeFromCart(index){cart.splice(index,1);updateCart();}
-function updateCart(){
- document.getElementById("cart-count").textContent=cart.length;
- const container=document.getElementById("cart-items");container.innerHTML="";
- if(!cart.length)container.innerHTML='<p style="color:#929bad">Seu carrinho está vazio.</p>';
- cart.forEach((p,index)=>{
-  const item=document.createElement("div");item.className="cart-item";
-  const details=document.createElement("div");const strong=document.createElement("strong");strong.textContent=p.name;
-  const price=document.createElement("span");price.style.color="#69c5ff";price.textContent=money(p.price);details.append(strong,document.createElement("br"),price);
-  const remove=document.createElement("button");remove.className="remove";remove.textContent="Remover";remove.addEventListener("click",()=>removeFromCart(index));
-  item.append(details,remove);container.appendChild(item);
- });
- document.getElementById("cart-total").textContent=money(cart.reduce((sum,p)=>sum+p.price,0));
-}
-function toggleCart(){document.getElementById("cart-panel").classList.toggle("open");}
-renderProducts();updateCart();
-
-/* FOGOS DE ARTIFÍCIO */
-const canvas=document.getElementById("fireworks"),ctx=canvas.getContext("2d");
-let rockets=[],particles=[],lastLaunch=0;
-function resizeCanvas(){const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
-addEventListener("resize",resizeCanvas);resizeCanvas();
-function launchFirework(){if(rockets.length>5||particles.length>300)return;rockets.push({x:Math.random()*innerWidth,y:innerHeight+5,targetY:innerHeight*(.15+Math.random()*.4),speed:4+Math.random()*2,hue:195+Math.random()*65});}
-function explode(x,y,hue){const amount=32+Math.floor(Math.random()*15);for(let i=0;i<amount;i++){const angle=Math.PI*2*i/amount,speed=1+Math.random()*3;particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:55+Math.random()*20,maxLife:75,hue,size:1+Math.random()*2});}}
-function animate(time){
- requestAnimationFrame(animate);ctx.clearRect(0,0,innerWidth,innerHeight);
- if(document.hidden||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- if(time-lastLaunch>1900){launchFirework();lastLaunch=time;}
- for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y-=r.speed;ctx.beginPath();ctx.arc(r.x,r.y,2,0,Math.PI*2);ctx.fillStyle=`hsl(${r.hue},100%,70%)`;ctx.fill();if(r.y<=r.targetY){explode(r.x,r.y,r.hue);rockets.splice(i,1);}}
- for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fillStyle=`hsla(${p.hue},100%,65%,${Math.max(0,p.life/p.maxLife)})`;ctx.fill();if(p.life<=0)particles.splice(i,1);}
-}
-requestAnimationFrame(animate);
-</script>
-</body>
-</html>
+// Os produtos serão adicionados aqui quando a lista final for enviada.
+// category: discord | promocao | streaming | design. stock:null significa estoque sob demanda.
+const products=[];const categories=[{id:'discord',name:'DISCORD',icon:'☏'},{id:'promocao',name:'PROMOÇÃO',icon:'◇'},{id:'streaming',name:'STREAMING',icon:'▷'},{id:'design',name:'DESIGN',icon:'▣'}];let cart=[];
+const money=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function renderCatalog(){const root=document.getElementById('catalog-sections'),q=document.getElementById('busca').value.trim().toLowerCase();root.innerHTML='';categories.forEach(cat=>{const list=products.filter(p=>p.category===cat.id&&(!q||`${p.name} ${p.description}`.toLowerCase().includes(q)));if(q&&!list.length)return;const section=document.createElement('section');section.className='cat-section reveal';section.id=cat.id;const h=document.createElement('h2');h.textContent=cat.name;const grid=document.createElement('div');grid.className='grid';if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent='Novidades desta categoria serão adicionadas em breve.';grid.append(e)}list.forEach(p=>{const card=document.createElement('article');card.className='card reveal';const visual=document.createElement('div');visual.className='visual';visual.textContent=p.icon||cat.icon;const info=document.createElement('div');info.className='info';const title=document.createElement('h3');title.textContent=p.name;const old=document.createElement('div');old.className='old';old.textContent=p.oldPrice?money(p.oldPrice):'';const line=document.createElement('div');line.className='price-line';const price=document.createElement('div');price.className='price';price.textContent=p.price!=null?money(p.price):'Consulte';line.append(price);if(p.discount){const d=document.createElement('span');d.className='discount';d.textContent=`↘ ${p.discount}%`;line.append(d)}const pix=document.createElement('div');pix.className='pix';pix.textContent='A vista no Pix';const desc=document.createElement('p');desc.className='desc';desc.textContent=p.description||'Confira os detalhes deste produto.';const available=p.stock===null||p.stock>0;const btn=document.createElement('button');btn.className='product-btn';btn.textContent=available?(p.options?'Escolher opção':'Ver produto'):'Esgotado';btn.disabled=!available;btn.onclick=()=>addToCart(p.id);info.append(title,old,line,pix,desc,btn);card.append(visual,info);grid.append(card)});section.append(h,grid);root.append(section)});observe()}
+function jump(id,b){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(id==='todos')document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});else document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p||!(p.stock===null||p.stock>0))return;cart.push(p);updateCart();toggleCart(true)}function removeFromCart(i){cart.splice(i,1);updateCart()}
+function updateCart(){document.getElementById('cart-count').textContent=cart.length;const box=document.getElementById('cart-items');box.innerHTML='';if(!cart.length)box.innerHTML='<p style="color:#929bad">Sua sacola está vazia.</p>';cart.forEach((p,i)=>{const row=document.createElement('div');row.className='cart-item';const d=document.createElement('div');const s=document.createElement('strong');s.textContent=p.name;const price=document.createElement('div');price.style.color='#48c5ff';price.textContent=money(p.price);d.append(s,price);const r=document.createElement('button');r.className='remove';r.textContent='Remover';r.onclick=()=>removeFromCart(i);row.append(d,r);box.append(row)});document.getElementById('cart-total').textContent=money(cart.reduce((s,p)=>s+Number(p.price||0),0))}
+function toggleCart(force){const p=document.getElementById('cart-panel');if(force===true)p.classList.add('open');else p.classList.toggle('open')}function copyCoupon(){const c=document.getElementById('coupon-code').textContent;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(c).then(()=>alert('Cupom copiado!')).catch(()=>alert('Cupom: '+c));else alert('Cupom: '+c)}
+let observer;function observe(){if(!('IntersectionObserver'in window)){document.querySelectorAll('.reveal').forEach(x=>x.classList.add('visible'));return}if(observer)observer.disconnect();observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal:not(.visible)').forEach(x=>observer.observe(x))}renderCatalog();updateCart();observe();
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');let rockets=[],particles=[],last=0;function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(innerWidth*d);canvas.height=Math.round(innerHeight*d);ctx.setTransform(d,0,0,d,0,0)}addEventListener('resize',resize);resize();function launch(){if(rockets.length>4||particles.length>260)return;rockets.push({x:Math.random()*innerWidth,y:innerHeight+5,target:innerHeight*(.15+Math.random()*.4),speed:4+Math.random()*2,h:195+Math.random()*65})}function burst(x,y,h){for(let i=0,n=36;i<n;i++){const a=Math.PI*2*i/n,s=1+Math.random()*3;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65,max:75,h})}}function animate(t){requestAnimationFrame(animate);ctx.clearRect(0,0,innerWidth,innerHeight);if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(t-last>1900){launch();last=t}for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y-=r.speed;ctx.beginPath();ctx.arc(r.x,r.y,2,0,7);ctx.fillStyle=`hsl(${r.h},100%,70%)`;ctx.fill();if(r.y<=r.target){burst(r.x,r.y,r.h);rockets.splice(i,1)}}for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;ctx.beginPath();ctx.arc(p.x,p.y,1.7,0,7);ctx.fillStyle=`hsla(${p.h},100%,65%,${Math.max(0,p.life/p.max)})`;ctx.fill();if(p.life<=0)particles.splice(i,1)}}requestAnimationFrame(animate);
+</script></body></html>
